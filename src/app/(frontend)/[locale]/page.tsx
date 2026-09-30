@@ -15,6 +15,8 @@ import { SiteHeader } from '@/components/site/SiteHeader'
 import { isLocale } from '@/i18n/config'
 import { getSiteData } from '@/lib/cms'
 
+import { submitContact } from './actions'
+
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
@@ -40,7 +42,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <Compliance data={home.kepatuhan} legal={legal} locale={locale} />
         <GallerySection data={home.galeri} items={gallery} />
         <Partnership data={home.kemitraan} />
-        <Contact data={home.kontak} settings={settings} locale={locale} />
+        <Contact
+          data={home.kontak}
+          settings={settings}
+          locale={locale}
+          action={submitContact}
+          turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || undefined}
+        />
       </main>
       <SiteFooter settings={settings} contact={home.kontak} />
     </>

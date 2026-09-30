@@ -1,10 +1,10 @@
 import type { ComponentProps } from 'react'
 
-import { MapPin } from '@/components/ui/icons'
+import { ChatIcon, MapPin } from '@/components/ui/icons'
 import { Container, h2, SectionLabel, sectionY } from '@/components/ui/layout'
 import { has } from '@/lib/cms'
 import { contactFormLabels } from '@/lib/contact'
-import { telUrl } from '@/lib/format'
+import { telUrl, whatsappUrl } from '@/lib/format'
 import type { Locale } from '@/i18n/config'
 import type { Homepage, SiteSetting } from '@/payload-types'
 
@@ -47,6 +47,7 @@ export function Contact({ data, settings, locale, action, turnstileSiteKey }: Pr
     { label: data?.labelEmail, value: settings.email, href: has(settings.email) ? `mailto:${settings.email}` : undefined },
     { label: data?.labelJam, value: settings.jamOperasional },
   ].filter((r) => has(r.value))
+  const wa = whatsappUrl(settings.whatsapp || settings.telepon)
 
   return (
     <section id="kontak" className={sectionY}>
@@ -76,6 +77,18 @@ export function Contact({ data, settings, locale, action, turnstileSiteKey }: Pr
                 </div>
               ))}
             </dl>
+          )}
+
+          {wa && has(data?.whatsappCta) && (
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-brand text-brand hover:bg-brand hover:text-ivory flex h-[54px] items-center justify-center gap-2.5 rounded-[4px] border text-[15px] font-semibold no-underline transition-colors duration-150 md:self-start md:px-7"
+            >
+              <ChatIcon />
+              {data.whatsappCta}
+            </a>
           )}
 
           <div className="grid gap-4 md:grid-cols-2">

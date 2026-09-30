@@ -1,5 +1,6 @@
 'use client'
 
+import Script from 'next/script'
 import { useActionState, useEffect, useId, useRef } from 'react'
 
 import { ArrowRight } from '@/components/ui/icons'
@@ -138,7 +139,12 @@ export function ContactForm({ locale, labels, action, turnstileSiteKey }: Props)
         {fieldError('pesan')}
       </label>
 
-      {turnstileSiteKey && <div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-language={locale} />}
+      {turnstileSiteKey && (
+        <>
+          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
+          <div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-language={locale} />
+        </>
+      )}
 
       <button
         type="submit"
