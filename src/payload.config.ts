@@ -8,8 +8,14 @@ import { buildConfig, type Plugin } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { ContactSubmissions } from './collections/ContactSubmissions'
+import { Gallery } from './collections/Gallery'
+import { LegalDocuments } from './collections/LegalDocuments'
+import { LegalFiles } from './collections/LegalFiles'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
+import { Homepage } from './globals/Homepage'
+import { SiteSettings } from './globals/SiteSettings'
 import { defaultLocale, localeLabels, locales } from './i18n/config'
 
 const filename = fileURLToPath(import.meta.url)
@@ -71,7 +77,12 @@ export default buildConfig({
     defaultLocale,
     fallback: true,
   },
-  collections: [Users, Media],
+  collections: [Gallery, LegalDocuments, ContactSubmissions, Media, LegalFiles, Users],
+  globals: [Homepage, SiteSettings],
+  upload: {
+    // Batas keras per file. Media dibatasi lagi 10 MB di koleksinya; PDF legal boleh lebih besar.
+    limits: { fileSize: 25 * 1024 * 1024 },
+  },
   email,
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

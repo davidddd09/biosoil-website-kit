@@ -67,8 +67,12 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    gallery: Gallery;
+    'legal-documents': LegalDocument;
+    'contact-submissions': ContactSubmission;
     media: Media;
+    'legal-files': LegalFile;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,8 +80,12 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    gallery: GallerySelect<false> | GallerySelect<true>;
+    'legal-documents': LegalDocumentsSelect<false> | LegalDocumentsSelect<true>;
+    'contact-submissions': ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'legal-files': LegalFilesSelect<false> | LegalFilesSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -87,8 +95,14 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('id' | 'en' | 'zh') | ('id' | 'en' | 'zh')[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    homepage: Homepage;
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    homepage: HomepageSelect<false> | HomepageSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: 'id' | 'en' | 'zh';
   widgets: {
     collections: CollectionsWidget;
@@ -118,11 +132,199 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Foto di bagian 06 Galeri. Grid desktop 4 kolom (mobile 2 kolom). Foto tanpa gambar atau yang tidak dicentang "Tampil" disembunyikan.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery".
+ */
+export interface Gallery {
+  id: number;
+  /**
+   * Kosongkan bila foto belum ada — tile tidak ditampilkan sampai foto diunggah.
+   */
+  foto?: (number | null) | Media;
+  /**
+   * Teks di pill gelap pojok kiri bawah foto.
+   */
+  caption: string;
+  ukuran: 'normal' | 'wide' | 'tall' | 'wide-tall';
+  /**
+   * Dari 4 kolom di desktop. Di mobile tile lebar selalu 2 kolom.
+   */
+  kolom?: ('2' | '3') | null;
+  /**
+   * Posisi potongan foto: "horizontal% vertikal%". Kosongkan untuk memakai titik fokus foto di Media.
+   */
+  fokus?: string | null;
+  /**
+   * Angka kecil tampil lebih dulu.
+   */
+  urutan?: number | null;
+  tampil?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Semua foto yang tampil di website. Teks alternatif (alt) juga dipakai sebagai keterangan foto (pill gelap di pojok kiri bawah). Atur titik fokus agar potongan foto tepat.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Wajib, dalam 3 bahasa. Jelaskan isi foto singkat (mis. "Unit solvent extraction"). Dibaca pembaca layar dan tampil sebagai keterangan foto.
+   */
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    md?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    lg?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    og?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * Baris tabel "Legalitas & perizinan" di bagian 05 Kepatuhan. Dokumen dengan tanggal berlaku ≤ 60 hari lagi muncul sebagai peringatan di dashboard.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-documents".
+ */
+export interface LegalDocument {
+  id: number;
+  /**
+   * Kolom "Dokumen" di tabel legalitas, mis. "Nomor Induk Berusaha (NIB)".
+   */
+  dokumen: string;
+  /**
+   * Nama badan usaha pemegang dokumen. Dokumen dikelompokkan per pemegang; nama ini harus sama persis dengan salah satu "Kelompok pemegang" di Beranda → Kepatuhan.
+   */
+  pemegang: string;
+  /**
+   * Angka kecil tampil lebih dulu.
+   */
+  urutan?: number | null;
+  /**
+   * Hilangkan centang untuk menyembunyikan baris ini dari publik.
+   */
+  tampil?: boolean | null;
+  /**
+   * Kolom "Nomor". Boleh lebih dari satu baris (tekan Enter). Sama untuk semua bahasa.
+   */
+  nomor: string;
+  /**
+   * Kolom "Penerbit", mis. "Kementerian Lingkungan Hidup (KLH)".
+   */
+  penerbit?: string | null;
+  /**
+   * Isi bila dokumen punya tanggal kedaluwarsa. Tanggal ditampilkan otomatis sesuai bahasa dan dipakai untuk peringatan dashboard.
+   */
+  berlakuSampai?: string | null;
+  /**
+   * Dipakai bila tanggal kosong, mis. "Selama perusahaan berdiri".
+   */
+  berlakuTeks?: string | null;
+  /**
+   * Salinan dokumen. Tidak pernah tampil atau bisa diunduh dari website publik.
+   */
+  lampiran?: (number | null) | LegalFile;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Salinan PDF dokumen legalitas. Tidak pernah tampil di website publik — hanya bisa dibuka setelah login admin.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-files".
+ */
+export interface LegalFile {
+  id: number;
+  /**
+   * Opsional, mis. "SLO 2025 — scan bertanda tangan".
+   */
+  title?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+}
+/**
+ * Pesan dari formulir "Kirim pesan" di bagian 07 Kontak. Hanya bisa dibaca; tidak bisa dibuat dari admin.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-submissions".
+ */
+export interface ContactSubmission {
+  id: number;
+  nama: string;
+  perusahaan?: string | null;
+  email: string;
+  peran: 'refinery' | 'buyer' | 'other';
+  pesan: string;
+  locale?: ('id' | 'en' | 'zh') | null;
+  emailTerkirim?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Akun yang bisa masuk ke panel admin. Admin: semua akses + kelola pengguna. Editor: ubah konten saja.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number;
+  /**
+   * Nama staf pemilik akun (hanya tampil di admin).
+   */
+  name?: string | null;
+  /**
+   * Hanya admin yang dapat mengubah peran.
+   */
+  role: 'admin' | 'editor';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -142,25 +344,6 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -187,12 +370,28 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'gallery';
+        value: number | Gallery;
+      } | null)
+    | ({
+        relationTo: 'legal-documents';
+        value: number | LegalDocument;
+      } | null)
+    | ({
+        relationTo: 'contact-submissions';
+        value: number | ContactSubmission;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'legal-files';
+        value: number | LegalFile;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -238,26 +437,50 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "gallery_select".
  */
-export interface UsersSelect<T extends boolean = true> {
+export interface GallerySelect<T extends boolean = true> {
+  foto?: T;
+  caption?: T;
+  ukuran?: T;
+  kolom?: T;
+  fokus?: T;
+  urutan?: T;
+  tampil?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-documents_select".
+ */
+export interface LegalDocumentsSelect<T extends boolean = true> {
+  dokumen?: T;
+  pemegang?: T;
+  urutan?: T;
+  tampil?: T;
+  nomor?: T;
+  penerbit?: T;
+  berlakuSampai?: T;
+  berlakuTeks?: T;
+  lampiran?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-submissions_select".
+ */
+export interface ContactSubmissionsSelect<T extends boolean = true> {
+  nama?: T;
+  perusahaan?: T;
   email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
+  peran?: T;
+  pesan?: T;
+  locale?: T;
+  emailTerkirim?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -276,6 +499,91 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        md?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        lg?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        og?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-files_select".
+ */
+export interface LegalFilesSelect<T extends boolean = true> {
+  title?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -316,6 +624,941 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Semua teks & foto halaman utama, per bagian. Simpan sebagai draf untuk pratinjau, lalu klik Publikasikan agar tampil di website.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage".
+ */
+export interface Homepage {
+  id: number;
+  hero?: {
+    /**
+     * Teks hijau kecil huruf kapital di atas judul utama.
+     */
+    eyebrow?: string | null;
+    /**
+     * Bagian pertama judul besar (H1).
+     */
+    judul?: string | null;
+    /**
+     * Lanjutan judul yang tampil miring berwarna hijau terang.
+     */
+    judulAksen?: string | null;
+    /**
+     * Paragraf di bawah judul utama.
+     */
+    subjudul?: string | null;
+    /**
+     * Tombol hijau → ke bagian Kontak.
+     */
+    cta1?: string | null;
+    /**
+     * Tombol bergaris → ke bagian Produk.
+     */
+    cta2?: string | null;
+    /**
+     * Teks kecil dengan ikon perisai di bawah tombol.
+     */
+    trust?: string | null;
+    /**
+     * Empat label di samping tabung sampel, berurutan dari atas: 1 lapisan atas (masuk), 2 lapisan minyak, 3 proses, 4 lapisan bawah (keluar).
+     */
+    anotasi?:
+      | {
+          label?: string | null;
+          nilai?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Teks kecil di bawah tabung sampel.
+     */
+    captionIlustrasi?: string | null;
+    /**
+     * Baris angka besar di bawah hero (maks. 4). Baris dengan nilai kosong tidak ditampilkan.
+     */
+    statistik?:
+      | {
+          label?: string | null;
+          nilai?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  tentang?: {
+    /**
+     * Label kecil huruf kapital di atas judul bagian Tentang. Nomor bagian diatur otomatis.
+     */
+    label?: string | null;
+    /**
+     * Judul besar bagian Tentang.
+     */
+    judul?: string | null;
+    /**
+     * Foto besar di kiri. Keterangan foto diambil dari teks alt di Media.
+     */
+    fotoUtama?: (number | null) | Media;
+    /**
+     * Paragraf besar di kanan foto.
+     */
+    paragraf1?: string | null;
+    /**
+     * Paragraf miring di bawah paragraf pembuka: tahun berdiri, kapasitas olah, visi. Kosong = disembunyikan.
+     */
+    paragraf2?: string | null;
+    /**
+     * Foto kecil di atas pertanyaan. Keterangan foto diambil dari teks alt di Media.
+     */
+    sbeFoto?: (number | null) | Media;
+    /**
+     * Judul kecil, mis. "Apa itu Spent Bleaching Earth?".
+     */
+    sbeJudul?: string | null;
+    /**
+     * Paragraf di bawah pertanyaan.
+     */
+    sbeIsi?: string | null;
+    /**
+     * Label hijau di kotak bergaris, mis. "Regulasi".
+     */
+    regulasiLabel?: string | null;
+    /**
+     * Isi kotak bergaris. Klaim regulasi harus bersumber.
+     */
+    regulasiTeks?: string | null;
+    /**
+     * Teks kecil paling bawah.
+     */
+    sumber?: string | null;
+  };
+  proses?: {
+    /**
+     * Label kecil huruf kapital di atas judul bagian Proses. Nomor bagian diatur otomatis.
+     */
+    label?: string | null;
+    /**
+     * Judul besar bagian Proses.
+     */
+    judul?: string | null;
+    /**
+     * Paragraf di kanan judul.
+     */
+    intro?: string | null;
+    /**
+     * Foto besar di kiri. Keterangan foto diambil dari teks alt di Media.
+     */
+    foto1?: (number | null) | Media;
+    /**
+     * Foto di kanan. Keterangan foto diambil dari teks alt di Media.
+     */
+    foto2?: (number | null) | Media;
+    /**
+     * Timeline berurutan. Nomor 01, 02, … dibuat otomatis sesuai urutan.
+     */
+    langkah?:
+      | {
+          judul?: string | null;
+          deskripsi?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Label hijau di depan chip, mis. "Titik kontrol".
+     */
+    kontrolLabel?: string | null;
+    /**
+     * Chip bergaris di bawah timeline.
+     */
+    titikKontrol?:
+      | {
+          nama?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  produk?: {
+    /**
+     * Label kecil huruf kapital di atas judul bagian Produk. Nomor bagian diatur otomatis.
+     */
+    label?: string | null;
+    /**
+     * Judul besar bagian Produk.
+     */
+    judul?: string | null;
+    /**
+     * Paragraf di kanan judul.
+     */
+    intro?: string | null;
+    /**
+     * Kartu kiri.
+     */
+    produk1?: {
+      /**
+       * Pill gelap di pojok kanan atas foto.
+       */
+      tag?: string | null;
+      /**
+       * Panel foto di atas kartu. Keterangan foto diambil dari teks alt di Media.
+       */
+      foto?: (number | null) | Media;
+      /**
+       * Judul kartu.
+       */
+      nama?: string | null;
+      /**
+       * Baris tebal di bawah judul. Kosong = disembunyikan.
+       */
+      subjudul?: string | null;
+      /**
+       * Paragraf kartu.
+       */
+      deskripsi?: string | null;
+      /**
+       * Daftar spesifikasi di kartu. Baris dengan nilai kosong tidak ditampilkan.
+       */
+      spesifikasi?:
+        | {
+            label?: string | null;
+            nilai?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Kartu kanan.
+     */
+    produk2?: {
+      /**
+       * Pill gelap di pojok kanan atas foto.
+       */
+      tag?: string | null;
+      /**
+       * Panel foto di atas kartu. Keterangan foto diambil dari teks alt di Media.
+       */
+      foto?: (number | null) | Media;
+      /**
+       * Judul kartu.
+       */
+      nama?: string | null;
+      /**
+       * Baris tebal di bawah judul. Kosong = disembunyikan.
+       */
+      subjudul?: string | null;
+      /**
+       * Paragraf kartu.
+       */
+      deskripsi?: string | null;
+      /**
+       * Daftar spesifikasi di kartu. Baris dengan nilai kosong tidak ditampilkan.
+       */
+      spesifikasi?:
+        | {
+            label?: string | null;
+            nilai?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Tautan panah di bawah setiap kartu → ke formulir kontak.
+     */
+    tautan?: string | null;
+  };
+  pitaDobe?: {
+    /**
+     * Label hijau kecil di kartu.
+     */
+    label?: string | null;
+    /**
+     * Judul kartu.
+     */
+    judul?: string | null;
+    /**
+     * Paragraf kartu.
+     */
+    deskripsi?: string | null;
+    /**
+     * Foto selebar layar. Keterangan foto diambil dari teks alt di Media.
+     */
+    foto?: (number | null) | Media;
+  };
+  pengangkutan?: {
+    /**
+     * Label kecil huruf kapital di atas judul bagian Pengangkutan. Nomor bagian diatur otomatis.
+     */
+    label?: string | null;
+    /**
+     * Judul besar bagian Pengangkutan.
+     */
+    judul?: string | null;
+    /**
+     * Paragraf di bawah judul.
+     */
+    deskripsi?: string | null;
+    /**
+     * Daftar bergaris di bawah deskripsi. Baris dengan nilai kosong tidak ditampilkan.
+     */
+    poin?:
+      | {
+          label?: string | null;
+          nilai?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Panel kanan. Kosong = panel hijau dengan ikon truk. Keterangan foto diambil dari teks alt di Media.
+     */
+    fotoArmada?: (number | null) | Media;
+    /**
+     * Teks besar di panel kanan, mis. "Armada khusus limbah B3".
+     */
+    judulPanel?: string | null;
+  };
+  kepatuhan?: {
+    /**
+     * Label kecil huruf kapital di atas judul bagian Kepatuhan. Nomor bagian diatur otomatis.
+     */
+    label?: string | null;
+    /**
+     * Judul besar bagian Kepatuhan.
+     */
+    judul?: string | null;
+    /**
+     * Paragraf di bawah judul.
+     */
+    intro?: string | null;
+    /**
+     * Angka besar, mis. "3%".
+     */
+    angka?: string | null;
+    /**
+     * Teks kecil di bawah angka besar.
+     */
+    keteranganAngka?: string | null;
+    /**
+     * Kartu SBE dari refinery dengan tag bahaya.
+     */
+    alurSbe?: {
+      judul?: string | null;
+      deskripsi?: string | null;
+      tag?: string | null;
+    };
+    /**
+     * Pill gelap di garis penghubung, mis. "Solvent extraction di BIOSOIL".
+     */
+    alurProses?: string | null;
+    /**
+     * Satu-satunya kartu berwarna amber (minyak).
+     */
+    alurSbeo?: {
+      judul?: string | null;
+      deskripsi?: string | null;
+      tag?: string | null;
+    };
+    /**
+     * Kartu DOBE non-B3.
+     */
+    alurDobe?: {
+      judul?: string | null;
+      deskripsi?: string | null;
+      tag?: string | null;
+    };
+    /**
+     * Mis. "Legalitas & perizinan".
+     */
+    legalJudul?: string | null;
+    /**
+     * Teks kecil di kanan judul tabel.
+     */
+    legalCatatan?: string | null;
+    kolomDokumen?: string | null;
+    kolomNomor?: string | null;
+    kolomPenerbit?: string | null;
+    kolomBerlaku?: string | null;
+    /**
+     * Header hijau tabel. Isi dokumen diambil dari menu Dokumen Legalitas dengan "Pemegang" yang sama persis.
+     */
+    kelompokPemegang?:
+      | {
+          nama: string;
+          /**
+           * Teks hijau di kanan header.
+           */
+          peran?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  galeri?: {
+    /**
+     * Label kecil huruf kapital di atas judul bagian Galeri. Nomor bagian diatur otomatis.
+     */
+    label?: string | null;
+    /**
+     * Judul besar bagian Galeri.
+     */
+    judul?: string | null;
+  };
+  kemitraan?: {
+    /**
+     * Label hijau kecil di atas judul.
+     */
+    label?: string | null;
+    /**
+     * Judul besar bagian Kemitraan.
+     */
+    judul?: string | null;
+    kartu1?: {
+      judul?: string | null;
+      deskripsi?: string | null;
+      /**
+       * Tautan panah hijau → ke formulir kontak.
+       */
+      tautan?: string | null;
+    };
+    kartu2?: {
+      judul?: string | null;
+      deskripsi?: string | null;
+      /**
+       * Tautan panah hijau → ke formulir kontak.
+       */
+      tautan?: string | null;
+    };
+  };
+  kontak?: {
+    /**
+     * Label kecil huruf kapital di atas judul bagian Kontak. Nomor bagian diatur otomatis.
+     */
+    label?: string | null;
+    /**
+     * Judul besar bagian Kontak.
+     */
+    judul?: string | null;
+    /**
+     * Paragraf di bawah judul.
+     */
+    lead?: string | null;
+    labelTelepon?: string | null;
+    labelEmail?: string | null;
+    labelJam?: string | null;
+    labelKantor?: string | null;
+    labelPabrik?: string | null;
+    mapsCta?: string | null;
+    /**
+     * Tombol WhatsApp (muncul bila nomor diisi).
+     */
+    whatsappCta?: string | null;
+    /**
+     * Label, pilihan, dan pesan status formulir "Kirim pesan".
+     */
+    formulir?: {
+      judul?: string | null;
+      nama?: string | null;
+      perusahaan?: string | null;
+      email?: string | null;
+      peran?: string | null;
+      opsiRefinery?: string | null;
+      opsiPembeli?: string | null;
+      opsiLainnya?: string | null;
+      pesan?: string | null;
+      kirim?: string | null;
+      /**
+       * Mis. "Mengirim…".
+       */
+      mengirim?: string | null;
+      /**
+       * Tampil setelah pesan terkirim.
+       */
+      sukses?: string | null;
+      /**
+       * Tampil bila server gagal menyimpan pesan.
+       */
+      gagal?: string | null;
+      errorWajib?: string | null;
+      errorEmail?: string | null;
+      errorTerlaluSering?: string | null;
+    };
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Identitas perusahaan, kontak, navigasi, footer, dan SEO yang dipakai di seluruh website.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  /**
+   * Dipakai di data SEO (JSON-LD) dan teks alt logo.
+   */
+  namaPerusahaan: string;
+  /**
+   * Singkatan merek di teks: BIOSOIL.
+   */
+  namaMerek: string;
+  /**
+   * Logo di header (latar hijau gelap), tinggi 50 px. Keterangan foto diambil dari teks alt di Media.
+   */
+  logoRingkas?: (number | null) | Media;
+  /**
+   * Logo di footer (latar hijau gelap), tinggi 96 px. Keterangan foto diambil dari teks alt di Media.
+   */
+  logoTerang?: (number | null) | Media;
+  /**
+   * Untuk latar terang: data SEO / JSON-LD dan pratinjau tautan. Keterangan foto diambil dari teks alt di Media.
+   */
+  logoAsli?: (number | null) | Media;
+  /**
+   * Tampil di bagian Kontak & footer. Kosong = baris disembunyikan.
+   */
+  telepon?: string | null;
+  /**
+   * Isi hanya bila berbeda dari nomor telepon. Tombol WhatsApp (wa.me) memakai nomor ini, atau nomor telepon bila kosong. Tanpa keduanya, tombol disembunyikan.
+   */
+  whatsapp?: string | null;
+  /**
+   * Tampil di bagian Kontak & footer. Kosong = disembunyikan.
+   */
+  email?: string | null;
+  /**
+   * Pesan dari formulir kontak dikirim ke alamat ini. Kosong = memakai email publik.
+   */
+  emailNotifikasi?: string | null;
+  /**
+   * Baris "Jam operasional" di bagian Kontak, mis. "Senin–Jumat, 08.30–17.30 WIB".
+   */
+  jamOperasional?: string | null;
+  /**
+   * Kartu "Kantor" di bagian Kontak. Sama untuk semua bahasa.
+   */
+  alamatKantor?: string | null;
+  /**
+   * Kartu "Pabrik" di bagian Kontak. Sama untuk semua bahasa.
+   */
+  alamatPabrik?: string | null;
+  /**
+   * Tautan "Lihat di Google Maps" pada kartu Kantor & footer.
+   */
+  mapsKantor?: string | null;
+  /**
+   * Tautan "Lihat di Google Maps" pada kartu Pabrik & footer.
+   */
+  mapsPabrik?: string | null;
+  navigasi?: {
+    /**
+     * Menu header & footer → #tentang.
+     */
+    tentang?: string | null;
+    /**
+     * Menu header & footer → #proses.
+     */
+    proses?: string | null;
+    /**
+     * Menu header & footer → #produk.
+     */
+    produk?: string | null;
+    /**
+     * Menu header & footer → #kepatuhan.
+     */
+    legalitas?: string | null;
+    /**
+     * Menu header & footer → #galeri.
+     */
+    galeri?: string | null;
+    /**
+     * Menu header & footer → #kontak.
+     */
+    kontak?: string | null;
+    /**
+     * Tombol bergaris di kanan atas header, mis. "Hubungi Kami".
+     */
+    ctaKontak?: string | null;
+    /**
+     * Nama area menu utama, mis. "Navigasi utama".
+     */
+    labelNavigasi?: string | null;
+    /**
+     * Nama tombol ID · EN · 中文, mis. "Pilih bahasa".
+     */
+    labelBahasa?: string | null;
+    /**
+     * Mis. "Buka menu".
+     */
+    bukaMenu?: string | null;
+    /**
+     * Mis. "Tutup menu".
+     */
+    tutupMenu?: string | null;
+    /**
+     * Tautan pertama saat menekan Tab, mis. "Langsung ke konten".
+     */
+    lewatiKonten?: string | null;
+  };
+  footer?: {
+    /**
+     * Teks hijau huruf kapital di bawah logo footer.
+     */
+    tagline?: string | null;
+    /**
+     * Paragraf di bawah tagline footer.
+     */
+    deskripsi?: string | null;
+    /**
+     * Footer kolom 2.
+     */
+    judulNavigasi?: string | null;
+    /**
+     * Footer kolom 3.
+     */
+    judulKontak?: string | null;
+    /**
+     * Footer kolom 4.
+     */
+    judulSertifikasi?: string | null;
+    /**
+     * Baris-baris di kolom "Sertifikasi & Izin" footer.
+     */
+    sertifikasi?:
+      | {
+          teks?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Kiri bawah footer.
+     */
+    hakCipta?: string | null;
+    /**
+     * Kanan bawah footer, mis. "Dumai · Riau · Indonesia".
+     */
+    lokasi?: string | null;
+  };
+  seo?: {
+    /**
+     * Judul di tab browser & hasil Google. Ideal ≤ 60 karakter.
+     */
+    judul?: string | null;
+    /**
+     * Ringkasan di hasil Google. Ideal 120–160 karakter.
+     */
+    deskripsi?: string | null;
+    /**
+     * Muncul saat tautan website dibagikan (WhatsApp, LinkedIn, dll). Ideal 1200×630. Keterangan foto diambil dari teks alt di Media.
+     */
+    ogImage?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage_select".
+ */
+export interface HomepageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        judul?: T;
+        judulAksen?: T;
+        subjudul?: T;
+        cta1?: T;
+        cta2?: T;
+        trust?: T;
+        anotasi?:
+          | T
+          | {
+              label?: T;
+              nilai?: T;
+              id?: T;
+            };
+        captionIlustrasi?: T;
+        statistik?:
+          | T
+          | {
+              label?: T;
+              nilai?: T;
+              id?: T;
+            };
+      };
+  tentang?:
+    | T
+    | {
+        label?: T;
+        judul?: T;
+        fotoUtama?: T;
+        paragraf1?: T;
+        paragraf2?: T;
+        sbeFoto?: T;
+        sbeJudul?: T;
+        sbeIsi?: T;
+        regulasiLabel?: T;
+        regulasiTeks?: T;
+        sumber?: T;
+      };
+  proses?:
+    | T
+    | {
+        label?: T;
+        judul?: T;
+        intro?: T;
+        foto1?: T;
+        foto2?: T;
+        langkah?:
+          | T
+          | {
+              judul?: T;
+              deskripsi?: T;
+              id?: T;
+            };
+        kontrolLabel?: T;
+        titikKontrol?:
+          | T
+          | {
+              nama?: T;
+              id?: T;
+            };
+      };
+  produk?:
+    | T
+    | {
+        label?: T;
+        judul?: T;
+        intro?: T;
+        produk1?:
+          | T
+          | {
+              tag?: T;
+              foto?: T;
+              nama?: T;
+              subjudul?: T;
+              deskripsi?: T;
+              spesifikasi?:
+                | T
+                | {
+                    label?: T;
+                    nilai?: T;
+                    id?: T;
+                  };
+            };
+        produk2?:
+          | T
+          | {
+              tag?: T;
+              foto?: T;
+              nama?: T;
+              subjudul?: T;
+              deskripsi?: T;
+              spesifikasi?:
+                | T
+                | {
+                    label?: T;
+                    nilai?: T;
+                    id?: T;
+                  };
+            };
+        tautan?: T;
+      };
+  pitaDobe?:
+    | T
+    | {
+        label?: T;
+        judul?: T;
+        deskripsi?: T;
+        foto?: T;
+      };
+  pengangkutan?:
+    | T
+    | {
+        label?: T;
+        judul?: T;
+        deskripsi?: T;
+        poin?:
+          | T
+          | {
+              label?: T;
+              nilai?: T;
+              id?: T;
+            };
+        fotoArmada?: T;
+        judulPanel?: T;
+      };
+  kepatuhan?:
+    | T
+    | {
+        label?: T;
+        judul?: T;
+        intro?: T;
+        angka?: T;
+        keteranganAngka?: T;
+        alurSbe?:
+          | T
+          | {
+              judul?: T;
+              deskripsi?: T;
+              tag?: T;
+            };
+        alurProses?: T;
+        alurSbeo?:
+          | T
+          | {
+              judul?: T;
+              deskripsi?: T;
+              tag?: T;
+            };
+        alurDobe?:
+          | T
+          | {
+              judul?: T;
+              deskripsi?: T;
+              tag?: T;
+            };
+        legalJudul?: T;
+        legalCatatan?: T;
+        kolomDokumen?: T;
+        kolomNomor?: T;
+        kolomPenerbit?: T;
+        kolomBerlaku?: T;
+        kelompokPemegang?:
+          | T
+          | {
+              nama?: T;
+              peran?: T;
+              id?: T;
+            };
+      };
+  galeri?:
+    | T
+    | {
+        label?: T;
+        judul?: T;
+      };
+  kemitraan?:
+    | T
+    | {
+        label?: T;
+        judul?: T;
+        kartu1?:
+          | T
+          | {
+              judul?: T;
+              deskripsi?: T;
+              tautan?: T;
+            };
+        kartu2?:
+          | T
+          | {
+              judul?: T;
+              deskripsi?: T;
+              tautan?: T;
+            };
+      };
+  kontak?:
+    | T
+    | {
+        label?: T;
+        judul?: T;
+        lead?: T;
+        labelTelepon?: T;
+        labelEmail?: T;
+        labelJam?: T;
+        labelKantor?: T;
+        labelPabrik?: T;
+        mapsCta?: T;
+        whatsappCta?: T;
+        formulir?:
+          | T
+          | {
+              judul?: T;
+              nama?: T;
+              perusahaan?: T;
+              email?: T;
+              peran?: T;
+              opsiRefinery?: T;
+              opsiPembeli?: T;
+              opsiLainnya?: T;
+              pesan?: T;
+              kirim?: T;
+              mengirim?: T;
+              sukses?: T;
+              gagal?: T;
+              errorWajib?: T;
+              errorEmail?: T;
+              errorTerlaluSering?: T;
+            };
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  namaPerusahaan?: T;
+  namaMerek?: T;
+  logoRingkas?: T;
+  logoTerang?: T;
+  logoAsli?: T;
+  telepon?: T;
+  whatsapp?: T;
+  email?: T;
+  emailNotifikasi?: T;
+  jamOperasional?: T;
+  alamatKantor?: T;
+  alamatPabrik?: T;
+  mapsKantor?: T;
+  mapsPabrik?: T;
+  navigasi?:
+    | T
+    | {
+        tentang?: T;
+        proses?: T;
+        produk?: T;
+        legalitas?: T;
+        galeri?: T;
+        kontak?: T;
+        ctaKontak?: T;
+        labelNavigasi?: T;
+        labelBahasa?: T;
+        bukaMenu?: T;
+        tutupMenu?: T;
+        lewatiKonten?: T;
+      };
+  footer?:
+    | T
+    | {
+        tagline?: T;
+        deskripsi?: T;
+        judulNavigasi?: T;
+        judulKontak?: T;
+        judulSertifikasi?: T;
+        sertifikasi?:
+          | T
+          | {
+              teks?: T;
+              id?: T;
+            };
+        hakCipta?: T;
+        lokasi?: T;
+      };
+  seo?:
+    | T
+    | {
+        judul?: T;
+        deskripsi?: T;
+        ogImage?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
