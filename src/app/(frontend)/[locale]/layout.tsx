@@ -1,16 +1,13 @@
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 
-import { isLocale, localeLabels, locales } from '@/i18n/config'
+import { isLocale, localeLabels } from '@/i18n/config'
 
 import { fraunces, notoSansSC, notoSerifSC, plexSans } from '../fonts'
 import '../globals.css'
 
-export const dynamicParams = false
-
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }))
-}
+// Dirender per permintaan; data CMS di-cache (tag `cms`) dan dibersihkan saat konten diubah di admin.
+export const dynamic = 'force-dynamic'
 
 export default async function LocaleLayout({
   children,

@@ -1,13 +1,48 @@
-// Placeholder M1 — diganti halaman one-page lengkap di M3.
+import { notFound } from 'next/navigation'
+
+import { About } from '@/components/sections/About'
+import { Compliance } from '@/components/sections/Compliance'
+import { Contact } from '@/components/sections/Contact'
+import { DobeBand } from '@/components/sections/DobeBand'
+import { GallerySection } from '@/components/sections/GallerySection'
+import { Hero } from '@/components/sections/Hero'
+import { Partnership } from '@/components/sections/Partnership'
+import { Process } from '@/components/sections/Process'
+import { Products } from '@/components/sections/Products'
+import { Transport } from '@/components/sections/Transport'
+import { SiteFooter } from '@/components/site/SiteFooter'
+import { SiteHeader } from '@/components/site/SiteHeader'
+import { isLocale } from '@/i18n/config'
+import { getSiteData } from '@/lib/cms'
+
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
+  if (!isLocale(locale)) notFound()
+
+  const { home, settings, gallery, legal } = await getSiteData(locale)
 
   return (
-    <main id="top" className="bg-forest-900 text-ivory min-h-screen px-5 py-24 md:px-24">
-      <p className="text-leaf text-xs font-semibold tracking-[0.16em] uppercase">BIOSOIL · {locale}</p>
-      <h1 className="font-display mt-6 text-[40px] leading-[1.08] font-normal md:text-[68px] md:leading-[1.06]">
-        PT Biomass Soil Industry
-      </h1>
-    </main>
+    <>
+      <a
+        href="#konten"
+        className="bg-leaf text-forest-900 sr-only z-50 rounded-[4px] px-4 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        {settings.navigasi?.lewatiKonten}
+      </a>
+      <SiteHeader settings={settings} locale={locale} />
+      <main id="konten" tabIndex={-1} className="outline-none">
+        <Hero hero={home.hero} />
+        <About data={home.tentang} />
+        <Process data={home.proses} />
+        <Products data={home.produk} />
+        <DobeBand data={home.pitaDobe} />
+        <Transport data={home.pengangkutan} />
+        <Compliance data={home.kepatuhan} legal={legal} locale={locale} />
+        <GallerySection data={home.galeri} items={gallery} />
+        <Partnership data={home.kemitraan} />
+        <Contact data={home.kontak} settings={settings} locale={locale} />
+      </main>
+      <SiteFooter settings={settings} contact={home.kontak} />
+    </>
   )
 }
