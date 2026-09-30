@@ -14,6 +14,7 @@ export const LegalFiles: CollectionConfig = {
   slug: 'legal-files',
   labels: { singular: 'Lampiran Legal (PDF)', plural: 'Lampiran Legal (PDF)' },
   admin: {
+    group: 'Konten',
     description:
       'Salinan PDF dokumen legalitas. Tidak pernah tampil di website publik — hanya bisa dibuka setelah login admin.',
     defaultColumns: ['filename', 'title', 'updatedAt'],

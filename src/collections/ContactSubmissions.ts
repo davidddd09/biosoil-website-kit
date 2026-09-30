@@ -11,6 +11,7 @@ export const ContactSubmissions: CollectionConfig = {
   slug: 'contact-submissions',
   labels: { singular: 'Pesan Masuk', plural: 'Pesan Masuk' },
   admin: {
+    group: 'Konten',
     useAsTitle: 'nama',
     defaultColumns: ['nama', 'perusahaan', 'email', 'peran', 'createdAt'],
     listSearchableFields: ['nama', 'perusahaan', 'email'],

@@ -8,6 +8,7 @@ export const Users: CollectionConfig = {
   slug: 'users',
   labels: { singular: 'Pengguna', plural: 'Pengguna' },
   admin: {
+    group: 'Akses',
     useAsTitle: 'email',
     defaultColumns: ['name', 'email', 'role'],
     description: 'Akun yang bisa masuk ke panel admin. Admin: semua akses + kelola pengguna. Editor: ubah konten saja.',

@@ -25,6 +25,8 @@ export const revalidateAfterDelete: CollectionAfterDeleteHook = ({ doc, req }) =
 }
 
 export const revalidateGlobalAfterChange: GlobalAfterChangeHook = ({ doc, req }) => {
+  // Simpan draf / autosave tidak mengubah versi publik → cache tidak perlu dibersihkan.
+  if ((doc as { _status?: string })._status === 'draft') return doc
   revalidateSite(req.context, req.payload.logger)
   return doc
 }

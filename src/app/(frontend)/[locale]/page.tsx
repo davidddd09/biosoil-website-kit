@@ -1,3 +1,4 @@
+import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 
 import { About } from '@/components/sections/About'
@@ -11,6 +12,7 @@ import { Process } from '@/components/sections/Process'
 import { Products } from '@/components/sections/Products'
 import { Transport } from '@/components/sections/Transport'
 import { SiteFooter } from '@/components/site/SiteFooter'
+import { PreviewBar } from '@/components/site/PreviewBar'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { isLocale } from '@/i18n/config'
 import { getSiteData } from '@/lib/cms'
@@ -21,7 +23,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isLocale(locale)) notFound()
 
-  const { home, settings, gallery, legal } = await getSiteData(locale)
+  const { isEnabled: draft } = await draftMode()
+  const { home, settings, gallery, legal } = await getSiteData(locale, { draft })
 
   return (
     <>
@@ -51,6 +54,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         />
       </main>
       <SiteFooter settings={settings} contact={home.kontak} />
+      {draft && <PreviewBar serverURL={process.env.NEXT_PUBLIC_SERVER_URL || ''} locale={locale} />}
     </>
   )
 }

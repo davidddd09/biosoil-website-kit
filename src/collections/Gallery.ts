@@ -12,6 +12,7 @@ export const Gallery: CollectionConfig = {
   slug: 'gallery',
   labels: { singular: 'Foto Galeri', plural: 'Galeri' },
   admin: {
+    group: 'Konten',
     useAsTitle: 'caption',
     defaultColumns: ['foto', 'caption', 'ukuran', 'urutan', 'tampil'],
     description:

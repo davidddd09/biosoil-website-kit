@@ -1,0 +1,27 @@
+// Branding admin BIOSOIL: aksen hijau #085A47 (warna logo).
+:root {
+  --biosoil-brand: #085a47;
+  --biosoil-brand-dark: #053d30;
+}
+
+.btn--style-primary {
+  --bg-color: var(--biosoil-brand);
+  --hover-bg: var(--biosoil-brand-dark);
+  --color: #ffffff;
+  --hover-color: #ffffff;
+}
+
+.nav__link-indicator {
+  background: var(--biosoil-brand) !important;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--biosoil-brand);
+  outline-offset: 2px;
+}
+
+// Logo login sedikit lebih lega.
+.template-minimal__wrap .login__brand {
+  margin-bottom: 24px;
+}

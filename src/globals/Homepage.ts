@@ -380,6 +380,8 @@ export const Homepage: GlobalConfig = {
   slug: 'homepage',
   label: 'Beranda',
   admin: {
+    // Tampil di menu lewat components/admin/PageNavLinks (agar berada paling atas).
+    group: false,
     description:
       'Semua teks & foto halaman utama, per bagian. Simpan sebagai draf untuk pratinjau, lalu klik Publikasikan agar tampil di website.',
   },

@@ -8,6 +8,8 @@ export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Pengaturan Situs',
   admin: {
+    // Tampil di menu lewat components/admin/PageNavLinks (agar berada paling atas).
+    group: false,
     description: 'Identitas perusahaan, kontak, navigasi, footer, dan SEO yang dipakai di seluruh website.',
   },
   access: {

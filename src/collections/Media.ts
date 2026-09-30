@@ -13,6 +13,7 @@ export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Media', plural: 'Media' },
   admin: {
+    group: 'Konten',
     description:
       'Semua foto yang tampil di website. Teks alternatif (alt) juga dipakai sebagai keterangan foto (pill gelap di pojok kiri bawah). Atur titik fokus agar potongan foto tepat.',
     defaultColumns: ['filename', 'alt', 'updatedAt'],

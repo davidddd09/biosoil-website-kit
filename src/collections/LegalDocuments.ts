@@ -13,6 +13,7 @@ export const LegalDocuments: CollectionConfig = {
   slug: 'legal-documents',
   labels: { singular: 'Dokumen Legalitas', plural: 'Dokumen Legalitas' },
   admin: {
+    group: 'Konten',
     useAsTitle: 'dokumen',
     defaultColumns: ['dokumen', 'nomor', 'berlakuSampai', 'tampil', 'urutan'],
     listSearchableFields: ['dokumen', 'nomor', 'pemegang'],
