@@ -1,0 +1,74 @@
+[
+  {
+    "image": "assets/images/solvent-extraction-unit.jpg",
+    "caption_key": "cap_extract",
+    "span": "wide-tall",
+    "cols": 2,
+    "rows": 2,
+    "focus": "50% 58%"
+  },
+  {
+    "image": "assets/images/plant-site.jpg",
+    "caption_key": "cap_plant",
+    "span": "tall",
+    "cols": 1,
+    "rows": 2,
+    "focus": "50% 74%"
+  },
+  {
+    "image": "assets/images/laboratory.jpg",
+    "caption_key": "cap_lab",
+    "span": "normal",
+    "cols": 1,
+    "rows": 1,
+    "focus": "30% 50%"
+  },
+  {
+    "image": "assets/images/sbe-fresh.jpg",
+    "caption_key": "cap_sbe",
+    "span": "normal",
+    "cols": 1,
+    "rows": 1,
+    "focus": "50% 60%"
+  },
+  {
+    "image": "assets/images/dobe-bricks.jpg",
+    "caption_key": "cap_bricks",
+    "span": "wide",
+    "cols": 2,
+    "rows": 1,
+    "focus": "50% 45%"
+  },
+  {
+    "image": "assets/images/dobe-n108.jpg",
+    "caption_key": "cap_dobe",
+    "span": "normal",
+    "cols": 1,
+    "rows": 1,
+    "focus": "40% 50%"
+  },
+  {
+    "image": null,
+    "caption_key": "ph_fleet",
+    "span": "normal",
+    "cols": 1,
+    "rows": 1,
+    "note": "Foto armada belum ada — sembunyikan tile ini sampai admin mengunggah foto"
+  },
+  {
+    "image": "assets/images/sbe-warehouse.jpg",
+    "caption_key": "cap_whs",
+    "span": "wide",
+    "cols": 3,
+    "rows": 1,
+    "focus": "50% 55%"
+  },
+  {
+    "image": "assets/images/sbeo-beaker.jpg",
+    "caption_key": "cap_sbeo_lab",
+    "span": "normal",
+    "cols": 1,
+    "rows": 1,
+    "focus": "50% 62%"
+  }
+]

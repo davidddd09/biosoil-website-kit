@@ -1,0 +1,32 @@
+# Layanan pendukung untuk development lokal.
+# Aplikasi Next.js + Payload dijalankan di host dengan `pnpm dev`.
+name: biosoil-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: biosoil
+      POSTGRES_PASSWORD: biosoil
+      POSTGRES_DB: biosoil
+    ports:
+      - '${POSTGRES_PORT:-5433}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U biosoil -d biosoil']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Menangkap semua email keluar di lokal. Kotak masuk: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+
+volumes:
+  pgdata:

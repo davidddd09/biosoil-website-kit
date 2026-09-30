@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+/* Token dari DESIGN.md. Jangan menambah warna di luar daftar ini. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-forest-950: #042a21;
+  --color-forest-900: #063d30;
+  --color-forest-800: #0b4a3b;
+  --color-forest-700: #0f5241;
+  --color-forest-600: #1a5e4b;
+  --color-brand: #085a47;
+  --color-brand-dark: #053d30;
+  --color-leaf: #4ade70;
+  --color-leaf-hover: #7be89a;
+  --color-ivory: #f6f2ea;
+  --color-paper: #fbf8f2;
+  --color-sand: #efe8da;
+  --color-sand-2: #e9e2d4;
+  --color-line: #dcd3c2;
+  --color-line-2: #e3dbcb;
+  --color-ink: #16201b;
+  --color-ink-2: #33403a;
+  --color-muted: #4e5751;
+  --color-muted-2: #6b6353;
+  --color-on-dark: #bcd3c9;
+  --color-on-dark-2: #a8c4b8;
+  --color-on-dark-3: #86ab9d;
+  --color-amber: #c8963e;
+  --color-amber-tint: #f5e6c8;
+  --color-amber-ink: #6b3f0a;
+  --color-hazard-tint: #f2dccf;
+  --color-hazard-ink: #5a2410;
+  --color-safe-tint: #dce8e1;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+
+  --radius-card: 6px;
+  --radius-btn: 4px;
+
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+/* Font Tionghoa hanya dipakai (dan diunduh) pada locale zh. */
+:root:lang(zh) {
+  --font-display: var(--font-fraunces), var(--font-noto-serif-sc), serif;
+  --font-sans: var(--font-plex), var(--font-noto-sans-sc), sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  [data-surface='dark'] :focus-visible {
+    outline-color: var(--color-leaf);
+  }
+}

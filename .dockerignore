@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+media
+legal-files
+test-results
+playwright-report
+design-reference
+docs
+*.md
+!README.md

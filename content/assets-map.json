@@ -1,0 +1,54 @@
+{
+  "/_blob/2be60840a9d5ab915b8364633d554cb6": {
+    "file": "assets/images/plant-site.jpg",
+    "description": "Kawasan pabrik (jalan & spanduk K3)"
+  },
+  "/_blob/eb543d495a2215f62afd15ccb1ab232d": {
+    "file": "assets/images/solvent-extraction-unit.jpg",
+    "description": "Unit solvent extraction (interior)"
+  },
+  "/_blob/17ab8d586b516832c5df9c9b48db453a": {
+    "file": "assets/images/laboratory.jpg",
+    "description": "Laboratorium internal"
+  },
+  "/_blob/95b4808d256f7a1bd07b693c34d052cc": {
+    "file": "assets/images/sbe-fresh.jpg",
+    "description": "Sampel SBE segar (watermark kamera sudah dipotong)"
+  },
+  "/_blob/be0db60974b614a8c19cfa8d0d995070": {
+    "file": "assets/images/dobe-bricks.jpg",
+    "description": "Produksi bata (pita Pemanfaatan DOBE)"
+  },
+  "/_blob/ec8c5bafb231975001eb9d277e10299f": {
+    "file": "assets/images/plant-aerial.jpg",
+    "description": "Foto udara pabrik dengan papan nama"
+  },
+  "/_blob/2043f7584dcb30e9a4c98430881b1912": {
+    "file": "assets/images/dobe-n108.jpg",
+    "description": "Sampel DOBE non-B3 N108"
+  },
+  "/_blob/f437ea6e16b1013f8a26ce375f4bf220": {
+    "file": "assets/images/sbe-warehouse.jpg",
+    "description": "Gudang SBE (dari RAW Sony, sudah dicerahkan)"
+  },
+  "/_blob/0de779bdf018268d9bae73a84e796e7a": {
+    "file": "assets/images/sbeo-pour.jpg",
+    "description": "Sampel SBEO dituang (kartu produk SBEO)"
+  },
+  "/_blob/ab87a4dc5fccd0e5b40884fc0194ce93": {
+    "file": "assets/images/sbeo-beaker.jpg",
+    "description": "Uji sampel SBEO di laboratorium"
+  },
+  "/_blob/e64d9be6b956fce1d3aeda4079466133": {
+    "file": "assets/logo/logo-light.png",
+    "description": "Logo lengkap versi terang (untuk latar gelap)"
+  },
+  "/_blob/82722a625f73f717419e06d1b0fc6bae": {
+    "file": "assets/logo/logo-light-compact.png",
+    "description": "Logo ringkas versi terang tanpa baris PT (header)"
+  },
+  "(asli)": {
+    "file": "assets/logo/logo-original.png",
+    "description": "Logo asli BIOSOIL (hijau, untuk latar terang)"
+  }
+}

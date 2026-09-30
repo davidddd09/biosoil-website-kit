@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>BIOSOIL — Mobile (2/3)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@400;500;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans','Noto Sans SC',sans-serif;background:#F6F2EA;color:#16201B}
+a{color:#085A47}a:hover{color:#053D30}
+.btn-gold{background:#4ADE70;color:#063D30;text-decoration:none}.btn-gold:hover{background:#7BE89A;color:#063D30}
+.btn-ghost{color:#F6F2EA;border:1px solid #6FA08F;text-decoration:none}.btn-ghost:hover{border-color:#F6F2EA;color:#FFFFFF}
+.btn-dark{background:#063D30;color:#F6F2EA;border:0;cursor:pointer;text-decoration:none}.btn-dark:hover{background:#0F5241;color:#F6F2EA}
+.lnk-gold{color:#4ADE70;text-decoration:none}.lnk-gold:hover{color:#8CF0AA}
+.lnk-bronze{color:#085A47;text-decoration:none}.lnk-bronze:hover{color:#053D30}
+.foot-l{color:#BCD3C9;text-decoration:none}.foot-l:hover{color:#4ADE70}
+.lang-off{background:transparent;color:#F6F2EA;border:0;cursor:pointer}.lang-off:hover{background:#0F5241}
+.menu-b{background:transparent;color:#F6F2EA;border:0;cursor:pointer}.menu-b:hover{background:#0F5241}
+</style>
+</helmet>
+<div style="width: 390px; height: 6600px; display: flex; flex-direction: column; background: #F6F2EA; color: #16201B; font-family: 'IBM Plex Sans','Noto Sans SC',sans-serif; overflow: hidden">
+<section id="produk" style="flex-shrink: 0; padding: 72px 20px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}"><span>03</span><span style="width: 32px; height: 1px; background: {{accent}}"></span><span>{{t.prod_k}}</span></div>
+<h2 style="margin: 0; font-family: Fraunces,'Noto Serif SC',serif; font-weight: 400; font-size: 32px; line-height: 1.15">{{t.prod_title}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #33403A">{{t.prod_intro}}</p>
+<article style="background: #FBF8F2; border: 1px solid #DCD3C2; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column">
+<div style="position: relative; height: 220px; background: #E8D9B5; overflow: hidden; padding: 22px 24px">
+<img src="../assets/images/sbeo-pour.jpg" alt="{{t.cap_sbeo}}" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 66%; display: block">
+<div style="position: relative; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #063D30">01</span><span style="padding: 6px 12px; border-radius: 999px; background: #063D30; color: #F6F2EA; font-size: 11px; font-weight: 600">{{t.p1_tag}}</span></div>
+</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: Fraunces,'Noto Serif SC',serif; font-weight: 400; font-size: 22px; line-height: 1.25">{{t.p1_full}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4E5751">{{t.p1_desc}}</p>
+<dl style="margin: 0; display: flex; flex-direction: column">
+<sc-for list="{{t.p1_specs}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #E3DBCB; font-size: 14px"><dt style="color: #4E5751">{{r.k}}</dt><dd style="margin: 0; font-weight: 600; text-align: right">{{r.v}}</dd></div>
+</sc-for>
+</dl>
+<a class="lnk-bronze" href="Mobile-3.dc.html" style="min-height: 44px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600">{{t.p_more}} →</a>
+</div>
+</article>
+<article style="background: #FBF8F2; border: 1px solid #DCD3C2; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column">
+<div style="position: relative; height: 220px; background: #ECEBE8; overflow: hidden; padding: 22px 24px">
+<img src="../assets/images/dobe-n108.jpg" alt="{{t.cap_dobe}}" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; display: block">
+<div style="position: relative; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #063D30">02</span><span style="padding: 6px 12px; border-radius: 999px; background: #063D30; color: #F6F2EA; font-size: 11px; font-weight: 600">{{t.p2_tag}}</span></div>
+</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: Fraunces,'Noto Serif SC',serif; font-weight: 400; font-size: 22px; line-height: 1.25">{{t.p2_name}}</h3>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #33403A">{{t.p2_full}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4E5751">{{t.p2_desc}}</p>
+<dl style="margin: 0; display: flex; flex-direction: column">
+<sc-for list="{{t.p2_specs}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #E3DBCB; font-size: 14px"><dt style="color: #4E5751">{{r.k}}</dt><dd style="margin: 0; font-weight: 600; text-align: right">{{r.v}}</dd></div>
+</sc-for>
+</dl>
+<a class="lnk-bronze" href="Mobile-3.dc.html" style="min-height: 44px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600">{{t.p_more}} →</a>
+</div>
+</article>
+</section>
+
+<section style="flex-shrink: 0; background: #063D30; color: #F6F2EA; display: flex; flex-direction: column">
+<img src="../assets/images/dobe-bricks.jpg" alt="{{t.cap_bricks}}" style="width: 390px; height: 300px; object-fit: cover; object-position: 55% 45%; display: block">
+<div style="padding: 36px 20px 56px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #4ADE70"><span style="width: 24px; height: 1px; background: #4ADE70"></span>{{t.band_k}}</div>
+<h2 style="margin: 0; font-family: Fraunces,'Noto Serif SC',serif; font-weight: 400; font-size: 28px; line-height: 1.15">{{t.band_t}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #BCD3C9">{{t.band_d}}</p>
+</div>
+</section>
+
+<section id="pengangkutan" style="flex-shrink: 0; padding: 72px 20px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}"><span>04</span><span style="width: 32px; height: 1px; background: {{accent}}"></span><span>{{t.tr_k}}</span></div>
+<h2 style="margin: 0; font-family: Fraunces,'Noto Serif SC',serif; font-weight: 400; font-size: 32px; line-height: 1.15">{{t.tr_title}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #33403A">{{t.tr_desc}}</p>
+<dl style="margin: 0; display: flex; flex-direction: column; border-top: 1px solid #DCD3C2">
+<sc-for list="{{t.tr_points}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid #DCD3C2"><dt style="font-size: 12px; color: #6B6353">{{p.k}}</dt><dd style="margin: 0; font-size: 15px; font-weight: 600">{{p.v}}</dd></div>
+</sc-for>
+</dl>
+<div style="height: 220px; border-radius: 6px; background: #063D30; color: #F6F2EA; padding: 24px; display: flex; flex-direction: column; justify-content: space-between">
+<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#4ADE70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2z"></path><path d="M13 9h4l3 3v4h-7z"></path><circle cx="6" cy="17.5" r="1.8"></circle><circle cx="16.5" cy="17.5" r="1.8"></circle></svg>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #A8C4B8">{{t.ph_fleet}}</span><span style="font-family: Fraunces,'Noto Serif SC',serif; font-size: 22px">{{t.tr_fleet}}</span></div>
+</div>
+</section>
+
+<section id="kepatuhan" style="flex-grow: 1; padding: 72px 20px; background: #EFE8DA; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}"><span>05</span><span style="width: 32px; height: 1px; background: {{accent}}"></span><span>{{t.comp_k}}</span></div>
+<h2 style="margin: 0; font-family: Fraunces,'Noto Serif SC',serif; font-weight: 400; font-size: 32px; line-height: 1.15">{{t.comp_title}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #33403A">{{t.comp_intro}}</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: Fraunces,serif; font-size: 120px; font-weight: 300; line-height: 0.9; letter-spacing: -0.04em; color: {{accent}}">3%</span>
+<span style="font-size: 13px; line-height: 1.6; color: #4E5751">{{t.three_cap}}</span>
+</div>
+<div style="display: flex; flex-direction: column; margin-top: 8px">
+<div style="background: #FBF8F2; border: 1px solid #D6CCB8; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: #F2DCCF; color: #5A2410; font-size: 12px; font-weight: 700">{{t.flow_a_tag}}</span>
+<span style="font-family: Fraunces,'Noto Serif SC',serif; font-size: 22px; font-weight: 400">{{t.flow_a_t}}</span>
+<span style="font-size: 15px; color: #4E5751">{{t.flow_a_d}}</span>
+</div>
+<div style="height: 72px; display: flex; align-items: center; gap: 14px; padding-left: 24px">
+<div style="width: 1px; height: 72px; background: #063D30"></div>
+<span style="padding: 8px 14px; border-radius: 999px; background: #063D30; color: #F6F2EA; font-size: 12px; font-weight: 600">{{t.flow_arrow}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="background: #C8963E; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 8px; color: #063D30">
+<span style="align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: #063D30; color: #F6F2EA; font-size: 11px; font-weight: 600">{{t.flow_b_tag}}</span>
+<span style="font-family: Fraunces,'Noto Serif SC',serif; font-size: 22px; font-weight: 400">{{t.flow_b_t}}</span>
+<span style="font-size: 15px">{{t.flow_b_d}}</span>
+</div>
+<div style="background: #063D30; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 8px; color: #F6F2EA">
+<span style="align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: #DCE8E1; color: #063D30; font-size: 11px; font-weight: 700">{{t.flow_c_tag}}</span>
+<span style="font-family: Fraunces,'Noto Serif SC',serif; font-size: 22px; font-weight: 400">{{t.flow_c_t}}</span>
+<span style="font-size: 15px; color: #BCD3C9">{{t.flow_c_d}}</span>
+</div>
+</div>
+</div>
+<div id="legalitas" style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px">
+<h3 style="margin: 0 0 4px; font-family: Fraunces,'Noto Serif SC',serif; font-weight: 400; font-size: 26px">{{t.legal_title}}</h3>
+<sc-for list="{{t.legal_groups}}" as="g" hint-placeholder-count="2">
+<div style="margin-top: 10px; padding: 14px 16px; border-radius: 6px; background: #063D30; color: #F6F2EA; display: flex; flex-direction: column; gap: 4px"><span style="font-family: Fraunces,serif; font-size: 18px">{{g.name}}</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #4ADE70">{{g.role}}</span></div>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="7">
+<div style="background: #FBF8F2; border: 1px solid #D6CCB8; border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600; line-height: 1.4">{{r.d}}</span><span style="font-size: 13px; line-height: 1.55; white-space: pre-line; font-variant-numeric: tabular-nums">{{r.n}}</span><span style="font-size: 12px; color: #4E5751">{{r.i}}</span><sc-if value="{{r.hv}}" hint-placeholder-val="{{true}}"><span style="font-size: 12px; color: #6B6353">{{t.lh_valid}}: {{r.v}}</span></sc-if></div>
+</sc-for>
+</sc-for>
+<span style="font-size: 12px; color: #6B6353">{{t.legal_note}}</span>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["id","en","zh"],"default":"id"},"accent":{"editor":"color","default":"#085A47","options":["#085A47","#063D30","#7A2E14","#2F5D50"]},"$preview":{"width":390,"height":6600}}'>
+class Component extends DCLogic {
+  dict() {
+    const addr = "Jl. Arifin Ahmad (Simpang Jl. Dumai Motor), Tanjung Palas, Dumai Timur, Kota Dumai, Riau";
+    return {
+      id: {
+        nav_about: "Tentang", nav_process: "Proses", nav_products: "Produk", nav_compliance: "Legalitas", nav_contact: "Kontak", nav_gallery: "Galeri", cta_contact: "Hubungi Kami", nav_label: "Navigasi utama", lang_label: "Pilih bahasa", menu: "Buka menu",
+        hero_eyebrow: "Pengolahan Limbah B3 · Dumai, Riau",
+        hero_title_a: "Mengolah Spent Bleaching Earth menjadi", hero_title_em: "sumber daya bernilai.",
+        hero_sub: "PT Biomass Soil Industry (BIOSOIL) menerima dan mengolah Spent Bleaching Earth (SBE) dari refinery minyak sawit — memulihkan minyaknya dan menurunkan kandungan minyak residu hingga memenuhi batas limbah non-B3.",
+        hero_cta1: "Kirim SBE ke BIOSOIL", hero_cta2: "Beli SBEO",
+        hero_trust: "Tersertifikasi ISCC EU · Pengolah Limbah B3 berizin",
+        sp1k: "Masuk", sp1v: "SBE · minyak 20–40%",
+        sp2k: "Dipulihkan", sp2v: "SBEO · minyak nabati",
+        sp3k: "Proses", sp3v: "Solvent extraction",
+        sp4k: "Keluar", sp4v: "DOBE · minyak ≤ 3% · N108",
+        cap_illus: "Ilustrasi komposisi — bukan skala sebenarnya",
+        stats: [{ v: "≤ 3%", l: "Minyak residu pada DOBE — status non-B3" }, { v: "20–40%", l: "Kandungan minyak SBE pada umumnya" }, { v: "±30 km", l: "Dari pabrik ke Pelabuhan Dumai" }, { v: "ISCC EU", l: "Rantai pasok tersertifikasi" }],
+        about_k: "Tentang Kami",
+        about_title: "Mitra pengelolaan SBE untuk industri refinery sawit.",
+        about_p1: "Berlokasi di Kota Dumai — salah satu pusat refinery dan pelabuhan ekspor minyak sawit di Indonesia — BIOSOIL menerima SBE dari berbagai refinery dan mengolahnya secara terkendali, terdokumentasi, dan sesuai regulasi.",
+        about_p2: "[Tambahkan sejarah singkat perusahaan: tahun berdiri, kapasitas olah, dan visi.]",
+        ph_hero: "[Foto fasilitas BIOSOIL]",
+        cap_plant: "Kawasan pabrik BIOSOIL", cap_aerial: "Pabrik BIOSOIL dari udara", cap_extract: "Unit solvent extraction", cap_lab: "Laboratorium internal", cap_dobe: "Sampel DOBE · non-B3 N108", cap_depot: "Depo kontainer", cap_sbeo: "Sampel SBEO", cap_sbeo_lab: "Uji sampel SBEO di laboratorium", cap_whs: "Gudang SBE", cap_bricks: "Pekerja menyusun bata di area produksi",
+        band_k: "Pemanfaatan DOBE", band_t: "Dari limbah menjadi material bangunan.", band_d: "Tanah pemucat yang telah dipulihkan minyaknya dapat menjadi bahan campuran bata dan material konstruksi lainnya.",
+        cap_sbe: "Sampel SBE segar dari refinery", ph_dobe: "[Foto DOBE — menyusul]", ph_fleet: "[Foto armada]", tr_fleet: "Armada khusus limbah B3",
+        tr_k: "Pengangkutan Limbah B3", tr_title: "Dari refinery ke pabrik, dengan armada berizin.",
+        tr_desc: "Pengangkutan SBE menggunakan armada khusus limbah B3 yang telah berizin sesuai regulasi — sehingga pengangkutan dan pengolahan SBE dapat diatur dalam satu layanan terpadu.",
+        tr_points: [{ k: "Armada", v: "Kendaraan khusus limbah B3" }, { k: "Perizinan", v: "Berizin sesuai regulasi" }, { k: "Dokumen perjalanan", v: "Manifest limbah B3 setiap pengiriman" }],
+        legal_title: "Legalitas & perizinan", legal_note: "Salinan dokumen tersedia atas permintaan.",
+        lh_doc: "Dokumen", lh_holder: "Pemegang", lh_issuer: "Penerbit", lh_no: "Nomor", lh_valid: "Berlaku s.d.",
+        legal_groups: [{"name": "PT Biomass Soil Industry (BIOSOIL)", "role": "Pengolahan limbah B3", "rows": [{"d": "Nomor Induk Berusaha (NIB)", "n": "9120317051965", "i": "OSS / BKPM", "v": "Selama perusahaan berdiri", "hv": true}, {"d": "Persetujuan Lingkungan", "n": "1547 Tahun 2025", "i": "Kementerian Lingkungan Hidup (KLH)", "v": "Selama kegiatan berjalan", "hv": true}, {"d": "Persetujuan Teknis Pengolahan LB3", "n": "S.646/PSLB3/PLB3/PLB.3/10/2022", "i": "Kementerian Lingkungan Hidup (KLH)", "v": "Selama kegiatan berjalan", "hv": true}, {"d": "Surat Kelayakan Operasional Pengelolaan LB3 (SLO)", "n": "S.4515/G.4/PK/PLB.5.3/B/9/2025", "i": "Kementerian Lingkungan Hidup (KLH)", "v": "Selama kegiatan berjalan", "hv": true}, {"d": "Konfirmasi Kesesuaian Kegiatan Pemanfaatan Ruang (KKKPR)", "n": "29022410111472042", "i": "OSS / BKPM", "v": "Selama kegiatan berjalan", "hv": true}, {"d": "Nomor Pokok Wajib Pajak (NPWP)", "n": "0931203160212000", "i": "KPP Pratama Dumai", "v": "Selama perusahaan berdiri", "hv": true}, {"d": "Sertifikat ISCC EU (RED III)", "n": "EU-ISCC-Cert-MY231-20262531", "i": "Trans Certification & Inspection Sdn. Bhd. (Malaysia)", "v": "2 Juni 2027", "hv": true}]}],
+        gal_k: "Galeri", gal_title: "Fasilitas dan operasional kami.",
+        sbe_q: "Apa itu Spent Bleaching Earth?",
+        sbe_a: "SBE adalah limbah padat berupa tanah pemucat (bleaching earth) bekas dari proses pemurnian minyak sawit. Tanah liat ini menyerap warna dan pengotor — sekaligus membawa minyak sekitar 20–40% dari beratnya.",
+        reg_k: "Regulasi",
+        sbe_reg: "Selama kandungan minyaknya di atas 3%, SBE tergolong Limbah B3 kategori 2 dengan kode B413 (Lampiran IX PP 22/2021).",
+        bar_src: "Sumber data komposisi: BSILHK, Kementerian LHK.",
+        proc_k: "Proses", proc_title: "Dari gerbang refinery hingga pelabuhan ekspor.",
+        proc_intro: "Setiap tahap memiliki titik kontrol — jembatan timbang, laboratorium, tank farm — agar volume dan mutu tercatat dari masuk hingga keluar.",
+        steps: [
+          { n: "01", t: "Penerimaan & Penimbangan", d: "Setiap muatan SBE ditimbang di jembatan timbang dan dicocokkan dengan dokumen manifest limbah B3." },
+          { n: "02", t: "Uji Laboratorium", d: "Sampel dianalisis di laboratorium internal untuk kandungan minyak dan parameter mutu." },
+          { n: "03", t: "Solvent Extraction", d: "Minyak dipulihkan dari padatan dengan teknologi solvent extraction hingga kandungan minyak residu mencapai ≤ 3%." },
+          { n: "04", t: "Penyimpanan Tank Farm", d: "SBEO disimpan di tank farm dengan pencatatan stok dan ketertelusuran per batch." },
+          { n: "05", t: "Pengiriman & Ekspor", d: "SBEO dikirim ke pembeli domestik maupun ekspor melalui Pelabuhan Dumai." }
+        ],
+        ctrl_k: "Titik kontrol", ctrl: [{ n: "Jembatan timbang" }, { n: "Laboratorium internal" }, { n: "Tank farm" }, { n: "Manifest limbah B3" }],
+        prod_k: "Produk", prod_title: "Dua produk dari satu aliran limbah.",
+        prod_intro: "Setiap batch keluar dengan data mutu dan dokumen ketertelusuran — siap untuk pembeli domestik maupun ekspor.",
+        p1_tag: "Produk utama", p1_full: "Spent Bleaching Earth Oil — minyak nabati hasil recovery",
+        p1_desc: "Bahan baku untuk produsen biodiesel dan bahan bakar terbarukan. Tersedia SBEO bersertifikat ISCC EU maupun non-ISCC, lengkap dengan dokumen ketertelusuran.",
+        p1_specs: [{ k: "Asam lemak bebas (FFA)", v: "[ISI SPESIFIKASI]" }, { k: "Kadar air & kotoran (M&I)", v: "[ISI SPESIFIKASI]" }, { k: "Sertifikasi", v: "ISCC EU / Non-ISCC" }],
+        p2_tag: "Produk samping", p2_name: "De-Oiled Bleaching Earth", p2_full: "Tanah pemucat bebas minyak — limbah non-B3",
+        p2_desc: "Setelah minyaknya dipulihkan, tanah pemucat dapat dimanfaatkan sebagai bahan campuran pupuk, material konstruksi, atau bahan bakar.",
+        p2_specs: [{ k: "Kandungan minyak residu", v: "≤ 3%" }, { k: "Status limbah", v: "Non-B3 · N108" }, { k: "Pemanfaatan", v: "[SEBUTKAN PENGGUNA / MITRA]" }],
+        p_more: "Minta spesifikasi",
+        comp_k: "Kepatuhan", comp_title: "Ambang 3% yang mengubah status limbah.",
+        comp_intro: "PP 22/2021 menggolongkan SBE berdasarkan kandungan minyaknya. Tugas BIOSOIL adalah memindahkan SBE dari status B3 ke non-B3 — secara terukur dan tercatat.",
+        three_cap: "Ambang kandungan minyak yang membedakan SBE limbah B3 dan non-B3 menurut PP 22/2021.",
+        flow_a_t: "SBE dari refinery", flow_a_d: "Kandungan minyak > 3%", flow_a_tag: "Limbah B3 · B413",
+        flow_arrow: "Solvent extraction di BIOSOIL",
+        flow_b_t: "SBEO", flow_b_d: "Minyak hasil recovery", flow_b_tag: "Produk bahan baku",
+        flow_c_t: "De-Oiled Bleaching Earth", flow_c_d: "Kandungan minyak ≤ 3%", flow_c_tag: "Non-B3 · N108",
+        certs: [{ t: "Sertifikasi ISCC EU", v: "[NOMOR SERTIFIKAT]" }, { t: "Izin Pengelolaan Limbah B3", v: "[NOMOR IZIN / PERTEK]" }, { t: "Perizinan Berusaha (NIB)", v: "[NOMOR NIB]" }, { t: "Persetujuan Lingkungan", v: "[AMDAL / UKL-UPL]" }],
+        aud_k: "Bekerja sama dengan BIOSOIL", aud_title: "Dua pintu kerja sama.",
+        a1_t: "Untuk Refinery", a1_d: "Serahkan SBE Anda kepada pengolah berizin — lengkap dengan armada pengangkutan limbah B3 berizin dan dokumen manifest.", a1_c: "Ajukan penawaran penerimaan SBE",
+        a2_t: "Untuk Pembeli SBEO", a2_d: "Pasokan SBEO ISCC EU dan non-ISCC dari Dumai, dengan data mutu per batch dan dukungan dokumen ekspor.", a2_c: "Minta spesifikasi & harga",
+        con_k: "Kontak", con_title: "Kunjungi kami di Dumai.",
+        con_lead: "Tim komersial kami siap membantu — baik untuk penerimaan SBE maupun pembelian SBEO.",
+        l_office: "Kantor", l_plant: "Pabrik", map_cta: "Lihat di Google Maps", v_addr: addr, v_plant: "Jl. Arifin Ahmad RT.004, Kel. Pelintung, Kec. Medang Kampai, Kota Dumai, Riau 28816",
+        l_phone: "Telepon / WhatsApp", l_email: "Email", l_hours: "Jam operasional",
+        v_phone: "[NOMOR TELEPON]", v_email: "[EMAIL@DOMAIN]", v_hours: "08.30–17.30 WIB",
+        f_title: "Kirim pesan", f_name: "Nama", f_company: "Perusahaan", f_email: "Email", f_role: "Saya adalah", f_r1: "Refinery / pemasok SBE", f_r2: "Pembeli SBEO", f_r3: "Lainnya", f_msg: "Pesan", f_send: "Kirim pesan",
+        foot_desc: "Pengelolaan Limbah B3", foot_about: "Pengolahan Spent Bleaching Earth dari industri refinery sawit melalui solvent extraction — menghasilkan SBEO bersertifikat ISCC EU dan DOBE non-B3 (N108). Berbasis di Dumai, Riau.",
+        foot_nav: "Navigasi", foot_contact: "Kontak", foot_cert: "Sertifikasi & Izin", foot_cert_items: [{ n: "ISCC EU (RED III)" }, { n: "EU-ISCC-Cert-MY231-20262531" }, { n: "Processing Unit: Treatment Plant (waste/residues) · Trader with Storage" }, { n: "Berlaku s.d. 2 Juni 2027" }, { n: "Izin Pengelolaan Limbah B3" }],
+        foot: "© 2026 PT Biomass Soil Industry. Seluruh hak dilindungi.", foot_loc: "Dumai · Riau · Indonesia"
+      },
+      en: {
+        nav_about: "About", nav_process: "Process", nav_products: "Products", nav_compliance: "Compliance", nav_contact: "Contact", nav_gallery: "Gallery", cta_contact: "Contact Us", nav_label: "Main navigation", lang_label: "Choose language", menu: "Open menu",
+        hero_eyebrow: "Hazardous Waste Processing · Dumai, Riau",
+        hero_title_a: "Turning spent bleaching earth into", hero_title_em: "recovered value.",
+        hero_sub: "PT Biomass Soil Industry (BIOSOIL) receives and processes spent bleaching earth (SBE) from palm oil refineries — recovering the oil and bringing residual oil down to within the non-hazardous waste limit.",
+        hero_cta1: "Send us your SBE", hero_cta2: "Buy SBEO",
+        hero_trust: "ISCC EU certified · Licensed hazardous-waste processor",
+        sp1k: "Intake", sp1v: "SBE · 20–40% oil",
+        sp2k: "Recovered", sp2v: "SBEO · vegetable oil",
+        sp3k: "Process", sp3v: "Solvent extraction",
+        sp4k: "Output", sp4v: "DOBE · ≤ 3% oil · N108",
+        cap_illus: "Illustrative composition — not to scale",
+        stats: [{ v: "≤ 3%", l: "Residual oil in DOBE — non-hazardous status" }, { v: "20–40%", l: "Typical oil content of SBE" }, { v: "~30 km", l: "From plant to Dumai Port" }, { v: "ISCC EU", l: "Certified supply chain" }],
+        about_k: "About Us",
+        about_title: "An SBE partner for the palm oil refining industry.",
+        about_p1: "Based in Dumai — one of Indonesia's key palm oil refining and export port cities — BIOSOIL receives SBE from multiple refineries and processes it in a controlled, documented and regulation-compliant way.",
+        about_p2: "[Add a short company history: year founded, processing capacity, and vision.]",
+        ph_hero: "[BIOSOIL facility photo]",
+        cap_plant: "BIOSOIL plant site", cap_aerial: "BIOSOIL plant from the air", cap_extract: "Solvent extraction unit", cap_lab: "In-house laboratory", cap_dobe: "DOBE sample · non-B3 N108", cap_depot: "Container depot", cap_sbeo: "SBEO sample", cap_sbeo_lab: "SBEO sample under lab testing", cap_whs: "SBE warehouse", cap_bricks: "Workers stacking bricks in the production area",
+        band_k: "DOBE reuse", band_t: "From waste to building material.", band_d: "Once de-oiled, the bleaching clay can go into bricks and other construction materials.",
+        cap_sbe: "Fresh SBE sample from a refinery", ph_dobe: "[DOBE photo — coming]", ph_fleet: "[Fleet photo]", tr_fleet: "Dedicated hazardous-waste fleet",
+        tr_k: "Hazardous Waste Transport", tr_title: "From refinery to plant, on a licensed fleet.",
+        tr_desc: "SBE is transported on a dedicated hazardous-waste fleet, licensed in line with Indonesian regulations — so transport and processing can be arranged as one integrated service.",
+        tr_points: [{ k: "Fleet", v: "Dedicated hazardous-waste vehicles" }, { k: "Permits", v: "Licensed in line with regulations" }, { k: "Trip documents", v: "Hazardous-waste manifest on every load" }],
+        legal_title: "Legal status & permits", legal_note: "Copies available on request.",
+        lh_doc: "Document", lh_holder: "Holder", lh_issuer: "Issued by", lh_no: "Number", lh_valid: "Valid until",
+        legal_groups: [{"name": "PT Biomass Soil Industry (BIOSOIL)", "role": "Hazardous waste processing", "rows": [{"d": "Business Identification Number (NIB)", "n": "9120317051965", "i": "OSS / BKPM", "v": "For the life of the company", "hv": true}, {"d": "Environmental Approval", "n": "No. 1547 of 2025", "i": "Ministry of Environment (KLH)", "v": "While operations continue", "hv": true}, {"d": "Technical Approval — Hazardous Waste Processing", "n": "S.646/PSLB3/PLB3/PLB.3/10/2022", "i": "Ministry of Environment (KLH)", "v": "While operations continue", "hv": true}, {"d": "Operational Feasibility Letter — Hazardous Waste Management (SLO)", "n": "S.4515/G.4/PK/PLB.5.3/B/9/2025", "i": "Ministry of Environment (KLH)", "v": "While operations continue", "hv": true}, {"d": "Spatial Use Conformity Confirmation (KKKPR)", "n": "29022410111472042", "i": "OSS / BKPM", "v": "While operations continue", "hv": true}, {"d": "Taxpayer Identification Number (NPWP)", "n": "0931203160212000", "i": "Dumai Tax Office (KPP Pratama)", "v": "For the life of the company", "hv": true}, {"d": "ISCC EU Certificate (RED III)", "n": "EU-ISCC-Cert-MY231-20262531", "i": "Trans Certification & Inspection Sdn. Bhd. (Malaysia)", "v": "2 June 2027", "hv": true}]}],
+        gal_k: "Gallery", gal_title: "Our facility and operations.",
+        sbe_q: "What is spent bleaching earth?",
+        sbe_a: "SBE is the used bleaching clay left over from refining palm oil. The clay absorbs color and impurities — and carries away roughly 20–40% of its own weight in oil.",
+        reg_k: "Regulation",
+        sbe_reg: "While its oil content is above 3%, SBE is classified as Category 2 hazardous (B3) waste under code B413 (Annex IX, Government Regulation 22/2021).",
+        bar_src: "Composition source: BSILHK, Indonesian Ministry of Environment and Forestry.",
+        proc_k: "Process", proc_title: "From the refinery gate to the export berth.",
+        proc_intro: "Every stage has a control point — weighbridge, laboratory, tank farm — so volume and quality are on record from intake to dispatch.",
+        steps: [
+          { n: "01", t: "Receiving & weighing", d: "Every SBE load is weighed on our weighbridge and matched against its hazardous-waste manifest." },
+          { n: "02", t: "Laboratory testing", d: "Samples are analysed in our in-house lab for oil content and quality parameters." },
+          { n: "03", t: "Solvent extraction", d: "Oil is recovered from the solids by solvent extraction until residual oil in the clay reaches ≤ 3%." },
+          { n: "04", t: "Tank farm storage", d: "SBEO is stored in our tank farm with stock records and batch-level traceability." },
+          { n: "05", t: "Dispatch & export", d: "SBEO ships to domestic and export buyers through Dumai Port." }
+        ],
+        ctrl_k: "Control points", ctrl: [{ n: "Weighbridge" }, { n: "In-house laboratory" }, { n: "Tank farm" }, { n: "Hazardous-waste manifest" }],
+        prod_k: "Products", prod_title: "Two products from one waste stream.",
+        prod_intro: "Every batch leaves with quality data and traceability documents — ready for domestic and export buyers.",
+        p1_tag: "Main product", p1_full: "Spent Bleaching Earth Oil — recovered vegetable oil",
+        p1_desc: "Feedstock for biodiesel and renewable fuel producers. Available as ISCC EU-certified and non-ISCC SBEO, with full traceability documents.",
+        p1_specs: [{ k: "Free fatty acid (FFA)", v: "[SPEC TBC]" }, { k: "Moisture & impurities (M&I)", v: "[SPEC TBC]" }, { k: "Certification", v: "ISCC EU / Non-ISCC" }],
+        p2_tag: "Co-product", p2_name: "De-Oiled Bleaching Earth", p2_full: "De-oiled clay — non-hazardous waste",
+        p2_desc: "Once the oil is recovered, the clay can be reused as a blending material for fertiliser, construction materials or fuel.",
+        p2_specs: [{ k: "Residual oil", v: "≤ 3%" }, { k: "Waste status", v: "Non-B3 · N108" }, { k: "End use", v: "[NAME END USERS / PARTNERS]" }],
+        p_more: "Request specifications",
+        comp_k: "Compliance", comp_title: "The 3% threshold that changes a waste's status.",
+        comp_intro: "Government Regulation 22/2021 classifies SBE by its oil content. BIOSOIL's job is to move SBE from hazardous to non-hazardous status — measurably and on record.",
+        three_cap: "The oil-content threshold separating hazardous and non-hazardous SBE under Government Regulation 22/2021.",
+        flow_a_t: "SBE from refineries", flow_a_d: "Oil content > 3%", flow_a_tag: "Hazardous (B3) · B413",
+        flow_arrow: "Solvent extraction at BIOSOIL",
+        flow_b_t: "SBEO", flow_b_d: "Recovered oil", flow_b_tag: "Feedstock product",
+        flow_c_t: "De-Oiled Bleaching Earth", flow_c_d: "Oil content ≤ 3%", flow_c_tag: "Non-B3 · N108",
+        certs: [{ t: "ISCC EU certification", v: "[CERTIFICATE NO.]" }, { t: "Hazardous waste processing permit", v: "[PERMIT NO.]" }, { t: "Business licence (NIB)", v: "[NIB NO.]" }, { t: "Environmental approval", v: "[AMDAL / UKL-UPL]" }],
+        aud_k: "Work with BIOSOIL", aud_title: "Two ways to work with us.",
+        a1_t: "For refineries", a1_d: "Hand your SBE to a licensed processor — with a licensed hazardous-waste fleet and full manifests.", a1_c: "Request an SBE intake quote",
+        a2_t: "For SBEO buyers", a2_d: "ISCC EU and non-ISCC SBEO supplied from Dumai, with per-batch quality data and export documentation support.", a2_c: "Request specs & pricing",
+        con_k: "Contact", con_title: "Visit us in Dumai.",
+        con_lead: "Our commercial team is ready to help — whether you are sending SBE or buying SBEO.",
+        l_office: "Office", l_plant: "Plant", map_cta: "View on Google Maps", v_addr: addr, v_plant: "Jl. Arifin Ahmad RT.004, Kel. Pelintung, Kec. Medang Kampai, Kota Dumai, Riau 28816",
+        l_phone: "Phone / WhatsApp", l_email: "Email", l_hours: "Office hours",
+        v_phone: "[PHONE NUMBER]", v_email: "[EMAIL@DOMAIN]", v_hours: "08:30–17:30 (WIB, UTC+7)",
+        f_title: "Send a message", f_name: "Name", f_company: "Company", f_email: "Email", f_role: "I am a", f_r1: "Refinery / SBE supplier", f_r2: "SBEO buyer", f_r3: "Other", f_msg: "Message", f_send: "Send message",
+        foot_desc: "Hazardous Waste Management", foot_about: "Processing spent bleaching earth from palm oil refineries by solvent extraction — producing ISCC EU-certified SBEO and non-hazardous DOBE (N108). Based in Dumai, Riau.",
+        foot_nav: "Navigate", foot_contact: "Contact", foot_cert: "Certification & permits", foot_cert_items: [{ n: "ISCC EU (RED III)" }, { n: "EU-ISCC-Cert-MY231-20262531" }, { n: "Processing Unit: Treatment Plant (waste/residues) · Trader with Storage" }, { n: "Valid until 2 June 2027" }, { n: "Hazardous waste processing permit" }],
+        foot: "© 2026 PT Biomass Soil Industry. All rights reserved.", foot_loc: "Dumai · Riau · Indonesia"
+      },
+      zh: {
+        nav_about: "关于我们", nav_process: "工艺流程", nav_products: "产品", nav_compliance: "合规资质", nav_contact: "联系我们", nav_gallery: "图库", cta_contact: "联系我们", nav_label: "主导航", lang_label: "选择语言", menu: "打开菜单",
+        hero_eyebrow: "危险废物处理 · 印尼廖内省杜迈",
+        hero_title_a: "让废白土", hero_title_em: "重获价值。",
+        hero_sub: "PT Biomass Soil Industry（BIOSOIL）接收并处理来自棕榈油精炼厂的废白土（SBE），回收其中的油脂，并将残油含量降至非危险废物标准以内。",
+        hero_cta1: "委托处理废白土", hero_cta2: "采购废白土油",
+        hero_trust: "ISCC EU 认证 · 持证危险废物处理商",
+        sp1k: "进厂", sp1v: "废白土 · 含油 20–40%",
+        sp2k: "回收", sp2v: "废白土油 · 植物油",
+        sp3k: "工艺", sp3v: "溶剂萃取",
+        sp4k: "出厂", sp4v: "脱油白土 · 残油 ≤ 3% · N108",
+        cap_illus: "成分示意图——非实际比例",
+        stats: [{ v: "≤ 3%", l: "脱油白土残油含量——非危险废物" }, { v: "20–40%", l: "废白土典型含油量" }, { v: "约 30 公里", l: "工厂至杜迈港距离" }, { v: "ISCC EU", l: "供应链认证" }],
+        about_k: "关于我们",
+        about_title: "棕榈油精炼行业的废白土处理伙伴。",
+        about_p1: "BIOSOIL 位于杜迈市——印尼重要的棕榈油精炼及出口港口城市之一。我们接收来自多家精炼厂的废白土，并以受控、有记录、合规的方式进行处理。",
+        about_p2: "[请补充公司简介：成立年份、处理能力及愿景。]",
+        ph_hero: "[BIOSOIL 工厂照片]",
+        cap_plant: "BIOSOIL 厂区", cap_aerial: "BIOSOIL 工厂航拍", cap_extract: "溶剂萃取装置", cap_lab: "自有实验室", cap_dobe: "脱油白土样品 · 非危险废物 N108", cap_depot: "集装箱堆场", cap_sbeo: "废白土油样品", cap_sbeo_lab: "实验室检测中的废白土油样品", cap_whs: "废白土仓库", cap_bricks: "工人在生产区码放砖块",
+        band_k: "脱油白土再利用", band_t: "从废弃物到建筑材料。", band_d: "脱油后的白土可用于制砖及其他建筑材料。",
+        cap_sbe: "来自精炼厂的新鲜废白土样品", ph_dobe: "[脱油白土照片——待补充]", ph_fleet: "[车队照片]", tr_fleet: "危险废物专用车队",
+        tr_k: "危险废物运输", tr_title: "从精炼厂到工厂，由持证车队运输。",
+        tr_desc: "废白土由依法持证的危险废物专用车队运输——运输与处理可作为一体化服务统一安排。",
+        tr_points: [{ k: "车队", v: "危险废物专用车辆" }, { k: "许可", v: "依法持有相关许可" }, { k: "随车文件", v: "每车次附危险废物转移联单" }],
+        legal_title: "资质与许可", legal_note: "如需文件副本，请与我们联系。",
+        lh_doc: "文件", lh_holder: "持有方", lh_issuer: "签发机构", lh_no: "编号", lh_valid: "有效期至",
+        legal_groups: [{"name": "PT Biomass Soil Industry (BIOSOIL)", "role": "危险废物处理", "rows": [{"d": "营业识别号 (NIB)", "n": "9120317051965", "i": "OSS / 投资部 (BKPM)", "v": "公司存续期间", "hv": true}, {"d": "环境许可", "n": "2025 年第 1547 号", "i": "印尼环境部 (KLH)", "v": "业务运营期间", "hv": true}, {"d": "危险废物处理技术批准", "n": "S.646/PSLB3/PLB3/PLB.3/10/2022", "i": "印尼环境部 (KLH)", "v": "业务运营期间", "hv": true}, {"d": "危险废物管理运营可行性证明 (SLO)", "n": "S.4515/G.4/PK/PLB.5.3/B/9/2025", "i": "印尼环境部 (KLH)", "v": "业务运营期间", "hv": true}, {"d": "空间利用活动符合性确认 (KKKPR)", "n": "29022410111472042", "i": "OSS / 投资部 (BKPM)", "v": "业务运营期间", "hv": true}, {"d": "税号 (NPWP)", "n": "0931203160212000", "i": "杜迈税务局 (KPP Pratama)", "v": "公司存续期间", "hv": true}, {"d": "ISCC EU 证书 (RED III)", "n": "EU-ISCC-Cert-MY231-20262531", "i": "Trans Certification & Inspection Sdn. Bhd. (Malaysia)", "v": "2027 年 6 月 2 日", "hv": true}]}],
+        gal_k: "图库", gal_title: "我们的工厂与运营。",
+        sbe_q: "什么是废白土？",
+        sbe_a: "废白土（SBE）是棕榈油精炼脱色工序后产生的固体废弃物。白土在吸附色素和杂质的同时，也吸附了约占其重量 20–40% 的油脂。",
+        reg_k: "法规",
+        sbe_reg: "含油量高于 3% 时，废白土属于第二类危险废物，代码 B413（印尼 2021 年第 22 号政府条例附件九）。",
+        bar_src: "成分数据来源：印尼环境与林业部 BSILHK。",
+        proc_k: "工艺流程", proc_title: "从精炼厂到出口码头。",
+        proc_intro: "每个环节都设有控制点——地磅、实验室、储罐区——从进厂到出厂全程记录数量与质量。",
+        steps: [
+          { n: "01", t: "接收与称重", d: "每批废白土均经地磅称重，并与危险废物转移联单核对登记。" },
+          { n: "02", t: "实验室检测", d: "样品在自有实验室检测含油量及各项质量指标。" },
+          { n: "03", t: "溶剂萃取", d: "采用溶剂萃取工艺从固体中回收油脂，直至白土残油含量达到 ≤ 3%。" },
+          { n: "04", t: "储罐区存储", d: "废白土油储存于储罐区，按批次记录库存并可追溯。" },
+          { n: "05", t: "发货与出口", d: "废白土油经杜迈港发往国内及海外买家。" }
+        ],
+        ctrl_k: "控制点", ctrl: [{ n: "地磅" }, { n: "自有实验室" }, { n: "储罐区" }, { n: "危险废物转移联单" }],
+        prod_k: "产品", prod_title: "一种废弃物，两种产品。",
+        prod_intro: "每批产品出厂均附质量数据及可追溯文件，满足国内及出口买家需求。",
+        p1_tag: "主要产品", p1_full: "废白土油 — 回收植物油",
+        p1_desc: "可作为生物柴油及可再生燃料生产商的原料。提供 ISCC EU 认证与非 ISCC 两类废白土油，并附可追溯文件。",
+        p1_specs: [{ k: "游离脂肪酸 (FFA)", v: "[待填写]" }, { k: "水分及杂质 (M&I)", v: "[待填写]" }, { k: "认证", v: "ISCC EU / 非 ISCC" }],
+        p2_tag: "副产品", p2_name: "脱油白土", p2_full: "De-Oiled Bleaching Earth — 非危险废物",
+        p2_desc: "回收油脂后，白土可用作肥料、建筑材料或燃料的掺混原料。",
+        p2_specs: [{ k: "残油含量", v: "≤ 3%" }, { k: "废物属性", v: "非危险废物 · N108" }, { k: "用途", v: "[请填写用户 / 合作方]" }],
+        p_more: "索取规格",
+        comp_k: "合规", comp_title: "3% 含油阈值决定废物属性。",
+        comp_intro: "印尼 2021 年第 22 号政府条例按含油量对废白土进行分类。BIOSOIL 的工作，就是以可测量、可记录的方式，将废白土由危险废物转变为非危险废物。",
+        three_cap: "印尼 2021 年第 22 号政府条例中区分危险与非危险废白土的含油量阈值。",
+        flow_a_t: "来自精炼厂的废白土", flow_a_d: "含油量 > 3%", flow_a_tag: "危险废物 · B413",
+        flow_arrow: "BIOSOIL 溶剂萃取",
+        flow_b_t: "废白土油", flow_b_d: "回收油脂", flow_b_tag: "原料产品",
+        flow_c_t: "脱油白土", flow_c_d: "含油量 ≤ 3%", flow_c_tag: "非危险废物 · N108",
+        certs: [{ t: "ISCC EU 认证", v: "[证书编号]" }, { t: "危险废物处理许可", v: "[许可证编号]" }, { t: "营业许可 (NIB)", v: "[NIB 编号]" }, { t: "环境许可", v: "[AMDAL / UKL-UPL]" }],
+        aud_k: "与 BIOSOIL 合作", aud_title: "两种合作方式。",
+        a1_t: "精炼厂", a1_d: "将废白土交由持证处理商——配备持证危险废物运输车队，并附完整转移联单。", a1_c: "咨询废白土接收",
+        a2_t: "废白土油买家", a2_d: "自杜迈供应 ISCC EU 及非 ISCC 废白土油，提供批次质量数据及出口文件支持。", a2_c: "索取规格与报价",
+        con_k: "联系我们", con_title: "欢迎莅临杜迈。",
+        con_lead: "我们的商务团队随时为您服务——无论是废白土处理还是废白土油采购。",
+        l_office: "办公室", l_plant: "工厂", map_cta: "在 Google 地图中查看", v_addr: addr, v_plant: "Jl. Arifin Ahmad RT.004, Kel. Pelintung, Kec. Medang Kampai, Kota Dumai, Riau 28816",
+        l_phone: "电话 / WhatsApp", l_email: "电子邮件", l_hours: "营业时间",
+        v_phone: "[电话号码]", v_email: "[EMAIL@DOMAIN]", v_hours: "08:30–17:30（西印尼时间）",
+        f_title: "发送留言", f_name: "姓名", f_company: "公司", f_email: "电子邮件", f_role: "我是", f_r1: "精炼厂 / 废白土供应方", f_r2: "废白土油买家", f_r3: "其他", f_msg: "留言", f_send: "发送",
+        foot_desc: "危险废物管理", foot_about: "采用溶剂萃取工艺处理棕榈油精炼厂产生的废白土，生产 ISCC EU 认证废白土油及非危险废物脱油白土 (N108)。立足印尼廖内省杜迈。",
+        foot_nav: "导航", foot_contact: "联系", foot_cert: "认证与许可", foot_cert_items: [{ n: "ISCC EU (RED III)" }, { n: "EU-ISCC-Cert-MY231-20262531" }, { n: "Processing Unit: Treatment Plant (waste/residues) · Trader with Storage" }, { n: "有效期至 2027 年 6 月 2 日" }, { n: "危险废物处理许可" }],
+        foot: "© 2026 PT Biomass Soil Industry 版权所有。", foot_loc: "印度尼西亚 · 廖内省 · 杜迈"
+      }
+    };
+  }
+  renderVals() {
+    const lang = (this.state && this.state.lang) || this.props.lang || 'id';
+    const d = this.dict();
+    const t = d[lang] || d.id;
+    const accent = this.props.accent ?? '#085A47';
+    const langs = [['id', 'ID'], ['en', 'EN'], ['zh', '中文']].map(([k, label]) => ({
+      label: label, active: k === lang, inactive: k !== lang,
+      pick: () => this.setState({ lang: k })
+    }));
+    return { t: t, accent: accent, langs: langs };
+  }
+}
+</script>
+</body>
+</html>
