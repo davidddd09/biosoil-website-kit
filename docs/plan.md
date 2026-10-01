@@ -24,7 +24,7 @@ Disetujui: 30 Sept 2026. Spesifikasi lengkap ada di `PROMPT.md` (brief) dan `DES
 
 - Payload **3.90.2** (latest stabil; 4.0 masih canary) + Next **16.3.x** (syarat peer `@payloadcms/next`), App Router, TypeScript, pnpm (via corepack), Node 24 LTS.
 - PostgreSQL via `@payloadcms/db-postgres`. Media lokal (volume Docker), adapter S3 opsional lewat env.
-- Tailwind CSS v4, token DESIGN.md di `@theme`. Font via `next/font/google`; Noto SC hanya dipakai pada locale `zh` (`preload: false`).
+- Tailwind CSS v4, token DESIGN.md di `@theme`. Font via `next/font/google`: Fraunces (opsz; italic tanpa preload) + IBM Plex Sans.
 - Admin UI Bahasa Indonesia (`@payloadcms/translations` punya `id`).
 - Dev lokal: Postgres + Mailpit di Docker, Next di host. `docker-compose.prod.yml` untuk image produksi.
 - Header/nav/footer/label formulir disimpan di Pengaturan Situs & tab Beranda (tidak ada teks hardcode kecuali fallback).
@@ -49,3 +49,13 @@ Disetujui: 30 Sept 2026. Spesifikasi lengkap ada di `PROMPT.md` (brief) dan `DES
 | M7 | Deploy (VPS compose + Caddy + backup harian rotasi 14 hari, atau Vercel), README, laporan akhir | |
 
 Commit git per milestone. Di luar dua jeda (⏸), laporan di akhir tiap milestone lalu lanjut.
+
+## Keputusan selama pengerjaan
+
+| Tanggal | Keputusan | Alasan |
+|---|---|---|
+| 30 Sept 2026 | Mockup mobile tidak memuat formulir kontak → formulir tetap ditampilkan di mobile; tombol "Hubungi Kami" (menaut ke dirinya sendiri) dihilangkan. | Formulir wajib di semua perangkat. |
+| 30 Sept 2026 | Nomor "01/02" di atas foto produk diberi pill terang. | Kontras; DESIGN.md melarang teks di atas foto tanpa latar. |
+| 30 Sept 2026 | Galeri disusun di server tanpa celah saat tile (mis. armada) disembunyikan. | Mockup mengandaikan semua foto ada. |
+| 1 Okt 2026 | /zh memakai font CJK sistem, bukan webfont Noto Serif SC / Noto Sans SC (keputusan pemilik). | 345 karakter Han = ±1,4 MB webfont → Lighthouse /zh ±75–80; dengan font sistem ±93. |
+| 1 Okt 2026 | M7 (deploy) ditunda sampai domain & hosting ditentukan (keputusan pemilik). | "Lokal dulu". |

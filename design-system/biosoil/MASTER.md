@@ -40,9 +40,9 @@ Nilai mockup di luar token yang boleh dipakai apa adanya (hanya di komponen terk
 
 ## 2. Tipografi
 
-- Display: **Fraunces** (opsz, 300–600, italic) → `font-display`. Judul weight 400; angka statistik & "3%" weight 300.
+- Display: **Fraunces** (opsz, 300–600) → `font-display`; italic terpisah tanpa preload → `font-display-italic` (kata aksen hero). Judul weight 400; angka statistik & "3%" weight 300.
 - Body: **IBM Plex Sans** 400/500/600 → `font-sans`.
-- Tionghoa: Noto Serif SC (judul) / Noto Sans SC (body), hanya dimuat pada locale `zh`.
+- Tionghoa: font CJK bawaan sistem — serif (Songti SC / SimSun / Noto Serif CJK) untuk judul, sans (PingFang SC / Microsoft YaHei / Noto Sans CJK) untuk teks. Webfont Noto SC tidak dipakai agar Lighthouse /zh ≥ 90 (keputusan pemilik, 1 Okt 2026).
 
 | Elemen | Desktop | Mobile |
 |---|---|---|

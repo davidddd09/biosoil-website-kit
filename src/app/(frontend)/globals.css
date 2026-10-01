@@ -37,6 +37,7 @@
   --color-safe-tint: #dce8e1;
 
   --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display-italic: var(--font-fraunces-italic), var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-plex), system-ui, sans-serif;
 
   --radius-card: 6px;
@@ -47,10 +48,12 @@
   --breakpoint-xl: 1280px;
 }
 
-/* Font Tionghoa hanya dipakai (dan diunduh) pada locale zh. */
+/* Tionghoa: huruf Latin tetap Fraunces/Plex; karakter Han memakai font CJK bawaan sistem
+   (serif untuk judul, sans untuk teks) — tanpa webfont CJK agar halaman /zh tetap ringan. */
 :root:lang(zh) {
-  --font-display: var(--font-fraunces), var(--font-noto-serif-sc), serif;
-  --font-sans: var(--font-plex), var(--font-noto-sans-sc), sans-serif;
+  --font-display: var(--font-fraunces), 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif;
+  --font-display-italic: var(--font-fraunces-italic), 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif;
+  --font-sans: var(--font-plex), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
 }
 
 @layer base {

@@ -26,7 +26,8 @@ const email = env.SMTP_HOST
   ? nodemailerAdapter({
       defaultFromAddress: env.SMTP_FROM_ADDRESS || 'no-reply@localhost',
       defaultFromName: env.SMTP_FROM_NAME || 'Website BIOSOIL',
-      skipVerify: env.NODE_ENV !== 'production',
+      // Verifikasi koneksi SMTP hanya saat server produksi berjalan (bukan dev / `next build`).
+      skipVerify: env.NODE_ENV !== 'production' || env.NEXT_PHASE === 'phase-production-build',
       transportOptions: {
         host: env.SMTP_HOST,
         port: Number(env.SMTP_PORT || 587),

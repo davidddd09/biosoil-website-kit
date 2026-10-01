@@ -1,11 +1,22 @@
-import { Fraunces, IBM_Plex_Sans, Noto_Sans_SC, Noto_Serif_SC } from 'next/font/google'
+import { Fraunces, IBM_Plex_Sans } from 'next/font/google'
 
+// Fraunces dengan sumbu optical size (opsz) agar judul besar tampil seperti mockup.
 export const fraunces = Fraunces({
   subsets: ['latin'],
-  style: ['normal', 'italic'],
+  style: ['normal'],
   axes: ['opsz'],
   display: 'swap',
   variable: '--font-fraunces',
+})
+
+// Italic hanya untuk kata aksen di judul hero → tidak di-preload agar tidak bersaing dengan sumber kritis.
+export const frauncesItalic = Fraunces({
+  subsets: ['latin'],
+  style: ['italic'],
+  axes: ['opsz'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-fraunces-italic',
 })
 
 export const plexSans = IBM_Plex_Sans({
@@ -13,19 +24,4 @@ export const plexSans = IBM_Plex_Sans({
   weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--font-plex',
-})
-
-// CJK: tanpa preload. @font-face-nya hanya diunduh bila karakter Tionghoa benar-benar dirender (locale zh).
-export const notoSerifSC = Noto_Serif_SC({
-  weight: ['400', '500'],
-  display: 'swap',
-  preload: false,
-  variable: '--font-noto-serif-sc',
-})
-
-export const notoSansSC = Noto_Sans_SC({
-  weight: ['400', '500', '700'],
-  display: 'swap',
-  preload: false,
-  variable: '--font-noto-sans-sc',
 })

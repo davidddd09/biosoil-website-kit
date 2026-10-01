@@ -21,7 +21,7 @@ export function Hero({ hero }: { hero: Homepage['hero'] }) {
               {has(hero?.judulAksen) && (
                 <>
                   {' '}
-                  <em className="text-leaf italic">{hero.judulAksen}</em>
+                  <em className="text-leaf font-display-italic italic">{hero.judulAksen}</em>
                 </>
               )}
             </h1>
