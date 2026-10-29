@@ -1,11 +1,8 @@
 import path from 'path'
 import { APIError, type CollectionConfig } from 'payload'
-import { fileURLToPath } from 'url'
 
 import { anyone, authenticated } from '@/access'
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
-
-const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export const MEDIA_MAX_BYTES = 10 * 1024 * 1024
 
@@ -37,7 +34,9 @@ export const Media: CollectionConfig = {
     afterDelete: [revalidateAfterDelete],
   },
   upload: {
-    staticDir: path.resolve(dirname, '../../media'),
+    // Relatif ke folder kerja server (root proyek / /app di Docker), bukan ke file ini: di build
+    // produksi (standalone) letak file kode berbeda. Bisa diganti lewat env MEDIA_DIR.
+    staticDir: path.resolve(process.cwd(), process.env.MEDIA_DIR || 'media'),
     mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
     focalPoint: true,
     crop: true,

@@ -51,3 +51,6 @@ node_modules/
 
 # Upload privat & media lokal
 /legal-files
+
+# Backup produksi
+/backups

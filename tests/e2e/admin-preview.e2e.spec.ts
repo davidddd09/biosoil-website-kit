@@ -52,23 +52,32 @@ test('live preview menampilkan draf; publik tetap melihat versi terbit', async (
 test('dashboard memperingatkan dokumen legal yang berakhir ≤ 60 hari', async ({ page, request }) => {
   const token = await adminToken(request)
   const headers = { Authorization: `JWT ${token}` }
+
+  // Bersihkan sisa dokumen uji dari run sebelumnya yang terhenti di tengah jalan.
+  const leftovers = await request.get('/api/legal-documents?where[nomor][like]=UJI-EXP-&limit=100&depth=0', { headers })
+  for (const old of ((await leftovers.json()) as { docs: { id: number }[] }).docs) {
+    await request.delete(`/api/legal-documents/${old.id}`, { headers })
+  }
+
+  const name = `Izin uji kedaluwarsa ${Date.now()}`
   const soon = new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString()
   const created = await request.post('/api/legal-documents', {
     headers,
-    data: { dokumen: 'Izin uji kedaluwarsa', pemegang: 'Uji', nomor: 'UJI-EXP-1', berlakuSampai: soon, tampil: false },
+    data: { dokumen: name, pemegang: 'Uji', nomor: `UJI-EXP-${Date.now()}`, berlakuSampai: soon, tampil: false },
   })
   const { doc } = (await created.json()) as { doc: { id: number } }
+  const alert = page.getByRole('alert').filter({ hasText: 'dokumen legal perlu diperpanjang' })
 
   try {
     await loginAsAdmin(page)
     await page.goto('/admin')
-    const alert = page.getByRole('alert').filter({ hasText: 'dokumen legal perlu diperpanjang' })
-    await expect(alert).toContainText('Izin uji kedaluwarsa')
-    await expect(alert).toContainText(/(9|10) hari lagi/)
+    await expect(alert).toContainText(name)
+    await expect(alert.locator('li').filter({ hasText: name })).toContainText(/(9|10) hari lagi/)
   } finally {
     await request.delete(`/api/legal-documents/${doc.id}`, { headers })
   }
 
+  // Setelah dihapus, dokumen uji tidak lagi diperingatkan (dokumen asli yang hampir berakhir boleh tetap ada).
   await page.goto('/admin')
-  await expect(page.getByText('dokumen legal perlu diperpanjang')).toHaveCount(0)
+  await expect(page.getByText(name)).toHaveCount(0)
 })

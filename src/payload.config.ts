@@ -16,6 +16,7 @@ import { Users } from './collections/Users'
 import { Homepage } from './globals/Homepage'
 import { SiteSettings } from './globals/SiteSettings'
 import { defaultLocale, localeLabels, locales } from './i18n/config'
+import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -126,6 +127,9 @@ export default buildConfig({
     pool: {
       connectionString: env.DATABASE_URL || '',
     },
+    // Development: skema disinkronkan otomatis (push). Produksi: migrasi di src/migrations dijalankan
+    // otomatis saat server start. Setelah mengubah koleksi/global: `pnpm payload migrate:create <nama>`.
+    prodMigrations: migrations,
   }),
   sharp,
   plugins,

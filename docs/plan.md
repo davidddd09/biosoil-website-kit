@@ -59,3 +59,6 @@ Commit git per milestone. Di luar dua jeda (⏸), laporan di akhir tiap mileston
 | 30 Sept 2026 | Galeri disusun di server tanpa celah saat tile (mis. armada) disembunyikan. | Mockup mengandaikan semua foto ada. |
 | 1 Okt 2026 | /zh memakai font CJK sistem, bukan webfont Noto Serif SC / Noto Sans SC (keputusan pemilik). | 345 karakter Han = ±1,4 MB webfont → Lighthouse /zh ±75–80; dengan font sistem ±93. |
 | 1 Okt 2026 | M7 (deploy) ditunda sampai domain & hosting ditentukan (keputusan pemilik). | "Lokal dulu". |
+| 29 Okt 2026 | M7: deploy ke **VPS** oleh rekan pemilik; domain diisi saat deploy. Disiapkan `docker-compose.prod.yml` (app + PostgreSQL + Caddy), migrasi otomatis, seed lewat container `tools`, backup/restore, `DEPLOY.md`. | Keputusan pemilik; rekomendasi brief. |
+| 29 Okt 2026 | Folder upload memakai path relatif ke folder kerja server (`MEDIA_DIR`, `LEGAL_FILES_DIR`), bukan ke lokasi file kode. | Di build standalone lokasi file kode berbeda → foto bisa tersimpan di luar volume. |
+| 29 Okt 2026 | Seed membersihkan cache website yang sedang berjalan lewat `/next/revalidate` (token turunan `PAYLOAD_SECRET`); restore membuat ulang container app. | Terbukti saat uji: tanpa ini halaman tetap kosong setelah seed. |

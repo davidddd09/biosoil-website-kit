@@ -12,3 +12,4 @@ design-reference
 docs
 *.md
 !README.md
+backups

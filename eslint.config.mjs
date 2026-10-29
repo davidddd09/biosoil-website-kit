@@ -32,6 +32,7 @@ export default defineConfig([
     'test-results/**',
     'playwright-report/**',
     'src/payload-types.ts',
+    'src/migrations/**',
     'src/app/(payload)/**',
   ]),
 ])

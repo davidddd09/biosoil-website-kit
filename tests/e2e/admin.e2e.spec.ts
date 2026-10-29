@@ -19,7 +19,8 @@ test.describe('Panel admin', () => {
       zh: '危险废物处理 · 印尼廖内省杜迈',
     }
     for (const [locale, eyebrow] of Object.entries(expected)) {
-      await page.goto(`/admin/globals/homepage?locale=${locale}`)
+      // Tidak menunggu iframe live preview (bisa terbuka dari tes lain) — cukup formulir editornya.
+      await page.goto(`/admin/globals/homepage?locale=${locale}`, { waitUntil: 'domcontentloaded' })
       await expect(page.locator('input[name="hero.eyebrow"]')).toHaveValue(eyebrow)
     }
   })
@@ -69,6 +70,12 @@ test('editor tidak bisa menghapus dokumen legal, mengelola pengguna, atau menaik
 })
 
 test.describe('Akses data privat (tanpa login)', () => {
+  test('endpoint pembersih cache menolak tanpa token yang benar', async ({ request }) => {
+    expect((await request.post('/next/revalidate')).status()).toBe(401)
+    const wrong = await request.post('/next/revalidate', { headers: { 'x-revalidate-token': 'salah' } })
+    expect(wrong.status()).toBe(401)
+  })
+
   test('pesan masuk tidak bisa dibaca publik', async ({ request }) => {
     const res = await request.get('/api/contact-submissions')
     expect(res.status()).toBe(403)

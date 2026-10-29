@@ -9,16 +9,17 @@ Website company profile **PT Biomass Soil Industry (BIOSOIL)** — satu halaman,
 
 ## Menjalankan di komputer lokal
 
-Prasyarat: **Node.js 24 LTS** (minimal 20.9), **Docker Desktop**.
+Prasyarat: **Node.js 24 LTS** (minimal 20.9), **Docker Desktop** (menyala).
 
 ```bash
 corepack enable pnpm            # sekali saja; memasang pnpm
 pnpm install
-cp .env.example .env            # lalu isi PAYLOAD_SECRET, SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD
-pnpm db:up                      # PostgreSQL (port 5433) + Mailpit di Docker
-pnpm seed                       # isi database dari content/*.json & assets/
+pnpm run setup                  # buat .env (secret acak), tanya email & password admin, nyalakan database, isi konten
 pnpm dev
 ```
+
+> Gunakan **`pnpm run setup`**, bukan `pnpm setup` — yang terakhir adalah perintah bawaan pnpm yang lain.
+> `pnpm run setup` aman diulang. Tanpa terminal interaktif, isi `SETUP_ADMIN_EMAIL` & `SETUP_ADMIN_PASSWORD` sebagai variabel lingkungan; `pnpm run setup --env-only` hanya membuat `.env`.
 
 | Alamat | Isi |
 |---|---|
@@ -32,6 +33,7 @@ pnpm dev
 
 | Perintah | Fungsi |
 |---|---|
+| `pnpm run setup` | Persiapan lokal sekali jalan: `.env`, akun admin, database, seed |
 | `pnpm dev` | Server development |
 | `pnpm build` / `pnpm start` | Build & jalankan versi produksi |
 | `pnpm seed` | Isi database dari JSON. **Idempoten:** data yang sudah ada tidak ditimpa; mencetak daftar konten yang belum diisi |
@@ -106,14 +108,12 @@ content/ assets/             sumber seed (dari paket brief)
 
 ---
 
-## Deploy (M7 — belum dikerjakan)
+## Deploy (online)
 
-Sesuai keputusan pemilik, deploy ditunda sampai domain & hosting ditentukan. Brief menyiapkan dua opsi:
+Panduan langkah demi langkah untuk VPS ada di **[DEPLOY.md](DEPLOY.md)**: Docker Compose berisi app + PostgreSQL + Caddy (HTTPS otomatis), migrasi database otomatis, seed sekali jalan, backup harian dengan rotasi 14 hari ([`deploy/backup.sh`](deploy/backup.sh)) dan restore ([`deploy/restore.sh`](deploy/restore.sh)).
 
-1. **VPS (disarankan)** — Jakarta/Singapura; `docker compose` berisi app (image dari [`Dockerfile`](Dockerfile)), PostgreSQL, dan Caddy (HTTPS otomatis); volume media & database; backup harian Postgres + media, rotasi 14 hari.
-2. **Vercel + Postgres terkelola (Neon/Supabase) + penyimpanan S3-compatible** (adapter S3 sudah siap lewat env `S3_*`; rate limit formulir perlu dipindah ke database).
+Untuk developer: setelah mengubah koleksi/global Payload, buat migrasi dan commit bersama kodenya:
 
-Sebelum produksi:
-
-- Ganti skema database development (*push*) ke **migrasi Payload**: `pnpm payload migrate:create`, lalu jalankan `pnpm payload migrate` di server.
-- Isi `.env` produksi (`NEXT_PUBLIC_SERVER_URL` = domain, `PAYLOAD_SECRET` baru, SMTP, akun admin dengan password ≥ 12 karakter).
+```bash
+pnpm payload migrate:create nama-perubahan
+```

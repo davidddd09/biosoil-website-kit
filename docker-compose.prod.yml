@@ -1,0 +1,94 @@
+# Produksi di VPS: website + admin (app), PostgreSQL (db), HTTPS otomatis (caddy).
+# Semua nilai dibaca dari file `.env` di folder ini — salin dari deploy/env.production.example.
+# Panduan lengkap: DEPLOY.md
+#
+#   docker compose -f docker-compose.prod.yml up -d --build      # build & jalankan
+#   docker compose -f docker-compose.prod.yml run --rm tools      # isi database (sekali, setelah deploy pertama)
+name: biosoil
+
+x-app: &app-common
+  env_file: .env
+  environment:
+    NODE_ENV: production
+    DATABASE_URL: postgres://biosoil:${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di .env}@db:5432/biosoil
+    NEXT_PUBLIC_SERVER_URL: https://${DOMAIN:?Isi DOMAIN di .env}
+  volumes:
+    - media:/app/media
+    - legal-files:/app/legal-files
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: biosoil
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di .env}
+      POSTGRES_DB: biosoil
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U biosoil -d biosoil']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    <<: *app-common
+    build:
+      context: .
+      target: runner
+      args:
+        NEXT_PUBLIC_SERVER_URL: https://${DOMAIN:?Isi DOMAIN di .env}
+        NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${NEXT_PUBLIC_PLAUSIBLE_DOMAIN:-}
+        NEXT_PUBLIC_PLAUSIBLE_SRC: ${NEXT_PUBLIC_PLAUSIBLE_SRC:-https://plausible.io/js/script.js}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+    image: biosoil-app
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -q --spider http://127.0.0.1:3000/id || exit 1']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    environment:
+      DOMAIN: ${DOMAIN:?Isi DOMAIN di .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Isi ACME_EMAIL di .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+  # Alat sekali jalan (tidak ikut `up`): `docker compose -f docker-compose.prod.yml run --rm tools`
+  tools:
+    <<: *app-common
+    build:
+      context: .
+      target: tools
+    image: biosoil-tools
+    profiles: ['tools']
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://biosoil:${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di .env}@db:5432/biosoil
+      NEXT_PUBLIC_SERVER_URL: https://${DOMAIN:?Isi DOMAIN di .env}
+      # Seed membersihkan cache website yang sedang berjalan lewat jaringan internal Docker.
+      REVALIDATE_URL: http://app:3000
+
+volumes:
+  pgdata:
+  media:
+  legal-files:
+  caddy_data:
+  caddy_config:

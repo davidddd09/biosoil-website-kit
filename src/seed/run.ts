@@ -9,6 +9,7 @@ import path from 'path'
 import { getPayload, type Payload } from 'payload'
 
 import { PASSWORD_MIN_LENGTH } from '@/collections/Users'
+import { revalidateToken } from '@/lib/revalidate-token'
 import { locales, type Locale } from '@/i18n/config'
 
 import {
@@ -288,6 +289,27 @@ async function seedGlobal(
   }
 }
 
+/**
+ * Seed berjalan di proses lain (atau container `tools`), jadi cache konten di server website yang sedang
+ * berjalan perlu dibersihkan lewat endpoint internal. Bila website belum berjalan, tidak ada cache.
+ */
+async function clearWebsiteCache() {
+  section('Cache website')
+  const base = (process.env.REVALIDATE_URL || process.env.NEXT_PUBLIC_SERVER_URL || '').replace(/\/$/, '')
+  const secret = process.env.PAYLOAD_SECRET
+  if (!base || !secret) return log('Dilewati (REVALIDATE_URL / PAYLOAD_SECRET kosong).')
+  try {
+    const res = await fetch(`${base}/next/revalidate`, {
+      method: 'POST',
+      headers: { 'x-revalidate-token': revalidateToken(secret) },
+      signal: AbortSignal.timeout(10_000),
+    })
+    log(res.ok ? `✓ Dibersihkan (${base})` : `⚠ Gagal (${res.status}) — konten baru tampil setelah ada perubahan di admin atau app di-restart.`)
+  } catch {
+    log(`Website di ${base} tidak sedang berjalan — tidak ada cache untuk dibersihkan.`)
+  }
+}
+
 async function main() {
   console.log(`BIOSOIL seed${FORCE ? ' (force: isi ulang dari JSON)' : ''}`)
   const payload = await getPayload({ config })
@@ -322,6 +344,7 @@ async function main() {
   if (!home.pengangkutan?.fotoArmada) {
     report.note('Beranda › pengangkutan › fotoArmada: foto armada belum ada (tampil panel hijau ber-ikon truk)')
   }
+  await clearWebsiteCache()
   await report.print(payload)
 }
 

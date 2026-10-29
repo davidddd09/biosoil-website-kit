@@ -1,10 +1,7 @@
 import path from 'path'
 import type { CollectionConfig } from 'payload'
-import { fileURLToPath } from 'url'
 
 import { authenticated, isAdmin } from '@/access'
-
-const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 /**
  * Salinan PDF dokumen legal. PRIVAT: file hanya bisa diunduh oleh pengguna yang login,
@@ -26,7 +23,9 @@ export const LegalFiles: CollectionConfig = {
     delete: isAdmin,
   },
   upload: {
-    staticDir: path.resolve(dirname, '../../legal-files'),
+    // Relatif ke folder kerja server (root proyek / /app di Docker), bukan ke file ini: di build
+    // produksi (standalone) letak file kode berbeda. Bisa diganti lewat env LEGAL_FILES_DIR.
+    staticDir: path.resolve(process.cwd(), process.env.LEGAL_FILES_DIR || 'legal-files'),
     mimeTypes: ['application/pdf'],
     focalPoint: false,
     crop: false,
