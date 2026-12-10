@@ -18,7 +18,9 @@ export async function LocaleDocument({
   const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN
 
   return (
-    <html lang={localeLabels[locale].htmlLang} className={fontClassName}>
+    // data-scroll-behavior: Next.js 16 mematikan `scroll-behavior: smooth` (globals.css) selama pindah
+    // halaman. Tanpa ini, ganti bahasa di bagian atas halaman tergulir mulus sampai footer.
+    <html lang={localeLabels[locale].htmlLang} className={fontClassName} data-scroll-behavior="smooth">
       <body>
         {children}
         {/* Plausible: analitik tanpa cookie → tidak perlu banner persetujuan. */}

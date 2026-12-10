@@ -74,6 +74,10 @@ test.describe('Halaman publik 3 bahasa', () => {
     await page.getByRole('button', { name: '中文', exact: true }).click()
     await expect(page).toHaveURL(/\/zh$/)
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans')
+    // Regresi: halaman sempat tergulir mulus sampai footer setelah ganti bahasa (smooth scroll
+    // bertabrakan dengan scroll otomatis Next.js). Beri waktu animasi berjalan, lalu pastikan tetap di atas.
+    await page.waitForTimeout(1_000)
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
   })
 })
 
